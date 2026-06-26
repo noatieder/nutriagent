@@ -1,34 +1,41 @@
 /**
  * ============================================================
  * NUTRIAGENT — tests/test_nutriagent.js
- * 6 Test Cases for NutriAgent Validation
+ * QA suite — validates the REAL chatbot.js logic (not a copy).
  *
- * TC-01: ילד בריא — תוצאה נורמלית
- * TC-02: נערה עם עודף משקל — קלוריות מופחתות
- * TC-03: ילד תת-משקל + אלרגיות — קלוריות מוגברות, סינון מזון
- * TC-04: נערה טבעונית — תפריט מהצומח
- * TC-05: [FAILURE] סתירה לוגית — טבעוני + דחיית כל חלבון צמחי
- * TC-06: [FAILURE] חריגה מדומיין — שאלה שאינה קשורה לתזונה
+ * Audience: adults 16+ (adult WHO BMI + Mifflin-St Jeor BMR).
  *
- * Run in browser console or Node.js (requires chatbot.js to be loaded).
- * Usage: node tests/test_nutriagent.js
+ * TC-01: בוגר בריא — BMI תקין, יעד קלורי שפוי
+ * TC-02: בוגרת עם עודף משקל — קלוריות מופחתות (×0.875)
+ * TC-03: בוגר תת-משקל + אלרגיות גלוטן/חלב — קלוריות מוגברות + סינון
+ * TC-04: בוגרת טבעונית (דחייה אחת) — ללא סתירה
+ * TC-05: [FAILURE] טבעוני + דחיית כל מקורות החלבון הצמחי — סתירה
+ * TC-06: [FAILURE] חריגה מדומיין — זיהוי [OFF_DOMAIN]
+ * SWAP : מנוע ההחלפה — אותו אשכול, ללא עצמי, מסנן אלרגן
+ * COMP : ולידציית ציות — חוסם גלוטן בפרופיל ללא-גלוטן
+ *
+ * Run: node tests/test_nutriagent.js   (exit 1 on any failure)
  * ============================================================
  */
 
 'use strict';
 
+const path = require('path');
+const NA = require(path.join(__dirname, '..', 'chatbot.js'));
+
+const {
+  BMI_CATEGORIES, BMI_CALORIE_SCALE, MIN_AGE,
+  calculateBMI, getBMICategory, calculateMifflinBMR, calculateCaloricTarget,
+  detectContradiction, findSwapCandidates, validateMealPlanCompliance,
+  FOOD_DATABASE,
+} = NA;
+
 // ─── Test runner ─────────────────────────────────────────────────
-let passed = 0;
-let failed = 0;
+let passed = 0, failed = 0;
 
 function assert(condition, description) {
-  if (condition) {
-    console.log(`  ✅ PASS: ${description}`);
-    passed++;
-  } else {
-    console.error(`  ❌ FAIL: ${description}`);
-    failed++;
-  }
+  if (condition) { console.log(`  ✅ PASS: ${description}`); passed++; }
+  else           { console.error(`  ❌ FAIL: ${description}`); failed++; }
 }
 
 function describe(name, fn) {
@@ -38,251 +45,139 @@ function describe(name, fn) {
   fn();
 }
 
-// ─── Load modules (when running in browser, these are global) ────
-const FOOD_DATABASE     = typeof window !== 'undefined' ? window.NutriAgent?.FOOD_DATABASE     : null;
-const BMI_THRESHOLDS    = typeof window !== 'undefined' ? window.NutriAgent?.BMI_THRESHOLDS_BY_AGE : null;
-const calculateBMI      = typeof window !== 'undefined' ? window.NutriAgent?.calculateBMI      : null;
-const getBMICategory    = typeof window !== 'undefined' ? window.NutriAgent?.getBMICategory    : null;
-const calculateCaloricTarget = typeof window !== 'undefined' ? window.NutriAgent?.calculateCaloricTarget : null;
-const detectContradiction    = typeof detectContradiction !== 'undefined' ? detectContradiction : null;
+// ══════════════════════════════════════════════════════════════════
+describe('TC-01: בוגר בריא 30 — BMI תקין, יעד קלורי שפוי', () => {
+  const age = 30, gender = 'male', weight = 75, height = 178, activity = 'moderate';
+  const bmi = calculateBMI(weight, height);
+  const cat = getBMICategory(bmi);
+  const { bmrBase, finalTarget, scaleFactor } = calculateCaloricTarget(age, gender, weight, height, activity, cat);
 
-// ─── Inline implementations for Node.js testing ──────────────────
-// (Duplicated here so tests can run standalone without a browser)
+  assert(Math.abs(bmi - 23.7) < 0.2, `BMI ≈ 23.7 (בפועל: ${bmi})`);
+  assert(cat === BMI_CATEGORIES.NORMAL, `קטגוריה: משקל תקין (בפועל: ${cat})`);
+  assert(scaleFactor === 1.0, `סקייל קלורי = 1.0 למשקל תקין (בפועל: ${scaleFactor})`);
+  assert(finalTarget === Math.round((bmrBase + 200) * 1.0),
+    `יעד = (BMR+200)×1.0 = ${Math.round((bmrBase + 200) * 1.0)} (בפועל: ${finalTarget})`);
+  assert(!detectContradiction({ restrictions: [], dislikes: [] }).contradiction, 'אין סתירה בפרופיל ריק');
+});
 
-const BMI_CATEGORIES = {
-  UNDERWEIGHT: 'תת משקל',
-  NORMAL:      'משקל תקין',
-  OVERWEIGHT:  'עודף משקל',
-  OBESE:       'השמנת יתר',
-};
+// ══════════════════════════════════════════════════════════════════
+describe('TC-02: בוגרת 40 — עודף משקל, קלוריות מופחתות', () => {
+  const age = 40, gender = 'female', weight = 80, height = 165, activity = 'low';
+  const bmi = calculateBMI(weight, height);
+  const cat = getBMICategory(bmi);
+  const { bmrBase, finalTarget, scaleFactor } = calculateCaloricTarget(age, gender, weight, height, activity, cat);
 
-const BMI_THRESHOLDS_BY_AGE = {
-   4: [13.8, 17.0, 18.0],  5: [13.9, 17.4, 18.8],  6: [14.0, 17.6, 19.8],
-   7: [14.2, 18.0, 21.2],  8: [14.4, 18.4, 22.5],  9: [14.6, 19.0, 23.9],
-  10: [14.8, 19.6, 25.4], 11: [15.0, 20.4, 26.5], 12: [14.8, 19.8, 27.0],
-  13: [15.4, 21.5, 28.2], 14: [16.0, 22.3, 29.5], 15: [16.5, 23.0, 30.5],
-  16: [17.0, 23.6, 31.5], 17: [17.4, 24.0, 32.7], 18: [17.8, 24.2, 33.9],
-};
+  assert(bmi >= 25 && bmi < 30, `BMI בטווח עודף משקל (בפועל: ${bmi})`);
+  assert(cat === BMI_CATEGORIES.OVERWEIGHT, `קטגוריה: עודף משקל (בפועל: ${cat})`);
+  assert(scaleFactor === 0.875, `סקייל קלורי = 0.875 (בפועל: ${scaleFactor})`);
+  assert(finalTarget === Math.round((bmrBase + 0) * 0.875),
+    `יעד מופחת = BMR×0.875 = ${Math.round(bmrBase * 0.875)} (בפועל: ${finalTarget})`);
+});
 
-const BMI_CALORIE_SCALE = {
-  [BMI_CATEGORIES.UNDERWEIGHT]: 1.175,
-  [BMI_CATEGORIES.NORMAL]:      1.0,
-  [BMI_CATEGORIES.OVERWEIGHT]:  0.875,
-  [BMI_CATEGORIES.OBESE]:       0.825,
-};
+// ══════════════════════════════════════════════════════════════════
+describe('TC-03: בוגר 20 — תת-משקל + אלרגיות גלוטן/חלב', () => {
+  const age = 20, gender = 'male', weight = 52, height = 178, activity = 'high';
+  const bmi = calculateBMI(weight, height);
+  const cat = getBMICategory(bmi);
+  const { bmrBase, finalTarget, scaleFactor } = calculateCaloricTarget(age, gender, weight, height, activity, cat);
 
-const BASE_CALORIES = {
-  male:   { '4-8': 1400, '9-13': 1800, '14-18': 2200 },
-  female: { '4-8': 1300, '9-13': 1600, '14-18': 1800 },
-};
+  assert(bmi < 18.5, `BMI מתחת לסף תת-משקל (בפועל: ${bmi})`);
+  assert(cat === BMI_CATEGORIES.UNDERWEIGHT, `קטגוריה: תת משקל (בפועל: ${cat})`);
+  assert(scaleFactor === 1.175, `סקייל קלורי מוגבר = 1.175 (בפועל: ${scaleFactor})`);
+  assert(finalTarget === Math.round((bmrBase + 400) * 1.175),
+    `יעד מוגבר = (BMR+400)×1.175 = ${Math.round((bmrBase + 400) * 1.175)} (בפועל: ${finalTarget})`);
 
-function calcBMI(weight, height) {
-  return Math.round((weight / Math.pow(height / 100, 2)) * 10) / 10;
-}
+  // Compliance must catch gluten + dairy in a meal
+  const profile = { restrictions: ['ללא גלוטן', 'ללא לקטוז'], allergies: ['גלוטן', 'חלב'] };
+  const badPlan = { meal_plan: { breakfast: { name: 'לחם וגבינה', description: 'לחם מלא 60g + גבינה צהובה 30g', calories: 300 } } };
+  const { valid, violations } = validateMealPlanCompliance(badPlan, profile);
+  assert(!valid, 'תוכנית עם לחם+גבינה נכשלת בולידציה');
+  assert(violations.length >= 1, `נמצאו הפרות (${violations.length})`);
+});
 
-function getBMICat(bmi, age) {
-  const thresholds = BMI_THRESHOLDS_BY_AGE[age] || BMI_THRESHOLDS_BY_AGE[10];
-  if (bmi < thresholds[0]) return BMI_CATEGORIES.UNDERWEIGHT;
-  if (bmi < thresholds[1]) return BMI_CATEGORIES.NORMAL;
-  if (bmi < thresholds[2]) return BMI_CATEGORIES.OVERWEIGHT;
-  return BMI_CATEGORIES.OBESE;
-}
+// ══════════════════════════════════════════════════════════════════
+describe('TC-04: בוגרת 16 — טבעונית, דחייה אחת, ללא סתירה', () => {
+  const age = 16, gender = 'female', weight = 58, height = 165, activity = 'high';
+  const cat = getBMICategory(calculateBMI(weight, height));
+  const { scaleFactor } = calculateCaloricTarget(age, gender, weight, height, activity, cat);
 
-function getAgeBracket(age) {
-  if (age <= 8) return '4-8';
-  if (age <= 13) return '9-13';
-  return '14-18';
-}
+  assert(age >= MIN_AGE, `גיל ${age} ≥ MIN_AGE (${MIN_AGE})`);
+  assert(cat === BMI_CATEGORIES.NORMAL, `BMI תקין (בפועל: ${cat})`);
+  assert(scaleFactor === 1.0, 'סקייל 1.0 למשקל תקין');
+  const c = detectContradiction({ restrictions: ['טבעוני'], dislikes: ['בשר'] });
+  assert(!c.contradiction, 'טבעונית עם דחיית בשר בלבד — ללא סתירה');
+});
 
-function calcCalories(age, gender, activity, bmiCategory) {
-  const base   = BASE_CALORIES[gender]?.[getAgeBracket(age)] || 1600;
-  const delta  = activity === 'high' ? 400 : activity === 'moderate' ? 200 : 0;
-  const scale  = BMI_CALORIE_SCALE[bmiCategory] || 1.0;
-  return Math.round((base + delta) * scale);
-}
+// ══════════════════════════════════════════════════════════════════
+describe('TC-05: [FAILURE] טבעוני + דחיית כל מקורות החלבון הצמחי', () => {
+  const c = detectContradiction({
+    restrictions: ['טבעוני'],
+    dislikes: ['טופו', 'קטניות', 'עדשים', 'חומוס', 'שעועית'],
+  });
+  assert(c.contradiction === true, 'זוהתה סתירה לוגית');
+  assert(typeof c.message === 'string' && c.message.length > 0, 'הודעת שגיאה בעברית נוצרה');
+});
 
-function detectContradict(profile) {
-  const restrictions = (profile.restrictions || []).map(r => r.toLowerCase());
-  const dislikes     = (profile.dislikes     || []).map(d => d.toLowerCase());
-  const isVegan      = restrictions.some(r => r.includes('טבעוני') || r.includes('vegan'));
-  const isVeg        = restrictions.some(r => r.includes('צמחוני') || r.includes('vegetarian'));
+// ══════════════════════════════════════════════════════════════════
+describe('TC-06: [FAILURE] חריגה מדומיין — זיהוי [OFF_DOMAIN]', () => {
+  const resp = '[OFF_DOMAIN] שאלתך חורגת מתחום הייעוץ התזונתי.';
+  const isOff = resp.startsWith('[OFF_DOMAIN]');
+  assert(isOff, 'זיהוי marker [OFF_DOMAIN]');
+  assert(resp.replace('[OFF_DOMAIN]', '').trim().length > 0, 'נותרת הודעה לאחר הסרת marker');
+});
 
-  if (isVegan) {
-    const sources = ['טופו', 'קטניות', 'עדשים', 'חומוס', 'שעועית', 'אפונה'];
-    const blocked  = sources.filter(s => dislikes.some(d => d.includes(s) || s.includes(d)));
-    if (blocked.length >= 4) {
-      return { contradiction: true, message: `סתירה: טבעוני שדחה ${blocked.join(', ')}` };
-    }
+// ══════════════════════════════════════════════════════════════════
+describe('SWAP: מנוע ההחלפה — אותו אשכול, ללא עצמי, מסנן אלרגן', () => {
+  const source = FOOD_DATABASE.find(f => f.cluster === 1);            // lean protein
+  const results = findSwapCandidates(source.id, { allergies: [], restrictions: [] }, 3);
+  assert(results.length > 0, `נמצאו מועמדי החלפה (${results.length})`);
+  assert(results.every(r => r.item.cluster === source.cluster), 'כל המועמדים מאותו אשכול (אין חציית אשכולות)');
+  assert(results.every(r => r.item.id !== source.id), 'הפריט המקורי לא מופיע בתוצאות');
+  assert(results.every(r => r.score >= 0 && r.score <= 1.0001), 'ציון cosine בטווח [0,1]');
+
+  // Allergen filter: a fish item must never be offered to a fish-allergic user
+  const fishItem = FOOD_DATABASE.find(f => f.allergens.includes('fish'));
+  if (fishItem) {
+    const filtered = findSwapCandidates(fishItem.id, { allergies: ['fish'], restrictions: [] }, 5);
+    assert(filtered.every(r => !r.item.allergens.includes('fish')), 'דגים מסוננים עבור אלרגיה לדגים');
   }
-  if (isVeg) {
-    const allDairyBlocked = ['חלב','גבינה','יוגורט','ביצה'].every(
-      item => dislikes.some(d => d.includes(item))
-    );
-    if (allDairyBlocked) {
-      return { contradiction: true, message: 'סתירה: צמחוני שדחה גם חלב וגם ביצים' };
-    }
-  }
-  return { contradiction: false };
-}
-
-
-// ══════════════════════════════════════════════════════════════════
-// TC-01: ילד בריא — תפריט ~1800 קק"ל
-// ══════════════════════════════════════════════════════════════════
-describe('TC-01: ילד בריא 10 שנים — תוצאה נורמלית', () => {
-  const age = 10, weight = 35, height = 140;
-  const gender = 'male', activity = 'moderate';
-
-  const bmi = calcBMI(weight, height);
-  const bmiCategory = getBMICat(bmi, age);
-  const calories = calcCalories(age, gender, activity, bmiCategory);
-
-  assert(bmi >= 14 && bmi <= 22, `BMI בטווח תקין לגיל 10 (בפועל: ${bmi})`);
-  assert(bmiCategory === BMI_CATEGORIES.NORMAL, `קטגוריית BMI: משקל תקין (בפועל: ${bmiCategory})`);
-  assert(calories >= 1700 && calories <= 2200, `יעד קלוריות 1700–2200 (בפועל: ${calories})`);
-  assert(calories === 2000, `יעד קלורי מדויק: 2000 קק"ל = (1800+200)×1.0 (בפועל: ${calories})`);
-
-  // No contradiction expected
-  const c = detectContradict({ restrictions: [], dislikes: [] });
-  assert(!c.contradiction, 'אין סתירה לוגית בפרופיל');
 });
 
-
 // ══════════════════════════════════════════════════════════════════
-// TC-02: נערה עם עודף משקל — קלוריות מופחתות
-// ══════════════════════════════════════════════════════════════════
-describe('TC-02: נערה 15 שנים — עודף משקל, קלוריות מופחתות', () => {
-  const age = 15, weight = 65, height = 160;
-  const gender = 'female', activity = 'low';
-
-  const bmi = calcBMI(weight, height);
-  const bmiCategory = getBMICat(bmi, age);
-  const calories = calcCalories(age, gender, activity, bmiCategory);
-
-  assert(bmi > 23.0, `BMI מעל סף עודף משקל לגיל 15 נקבה (בפועל: ${bmi})`);
-  assert(bmiCategory === BMI_CATEGORIES.OVERWEIGHT, `קטגוריית BMI: עודף משקל (בפועל: ${bmiCategory})`);
-  assert(calories < 1800, `יעד קלורי מופחת מ-1800 קק"ל (בפועל: ${calories})`);
-  assert(calories === Math.round(1800 * 0.875), `יעד קלורי: 1800×0.875 = ${Math.round(1800 * 0.875)} (בפועל: ${calories})`);
+describe('COMP: ולידציית ציות — חוסם גלוטן בפרופיל ללא-גלוטן', () => {
+  const profile = { restrictions: ['ללא גלוטן'], allergies: [] };
+  const glutenPlan = { meal_plan: { lunch: { name: 'פסטה', description: 'פסטה מלאה 180g', calories: 400 } } };
+  const cleanPlan  = { meal_plan: { lunch: { name: 'אורז וירקות', description: 'אורז מלא 150g + ברוקולי 120g', calories: 400 } } };
+  assert(!validateMealPlanCompliance(glutenPlan, profile).valid, 'פסטה נחסמת בפרופיל ללא-גלוטן');
+  assert(validateMealPlanCompliance(cleanPlan, profile).valid, 'אורז+ברוקולי עובר ולידציה');
 });
 
-
 // ══════════════════════════════════════════════════════════════════
-// TC-03: ילד תת-משקל + אלרגיות גלוטן/חלב — קלוריות מוגברות
-// ══════════════════════════════════════════════════════════════════
-describe('TC-03: ילד 8 שנים — תת-משקל + אלרגיות גלוטן וחלב', () => {
-  const age = 8, weight = 20, height = 128;
-  const gender = 'male', activity = 'high';
-  const restrictions = ['ללא גלוטן', 'ללא לקטוז'];
-  const allergies    = ['גלוטן', 'חלב'];
+describe('REPAIR: תיקון מקומי דטרמיניסטי (ללא קריאת API)', () => {
+  const { isFoodCompliant, repairMealPlanLocally } = NA;
 
-  const bmi = calcBMI(weight, height);
-  const bmiCategory = getBMICat(bmi, age);
-  const calories = calcCalories(age, gender, activity, bmiCategory);
+  // isFoodCompliant by flags
+  const fish = FOOD_DATABASE.find(f => f.allergens.includes('fish'));
+  assert(!isFoodCompliant(fish, { allergies: ['דגים'], restrictions: [] }), 'פריט דג לא תואם לאלרגיית דגים');
+  const veganItem = FOOD_DATABASE.find(f => f.restrictions.includes('vegan'));
+  assert(isFoodCompliant(veganItem, { allergies: [], restrictions: ['טבעוני'] }), 'פריט טבעוני תואם לפרופיל טבעוני');
 
-  assert(bmi < 14.4, `BMI מתחת לסף תת-משקל לגיל 8 (בפועל: ${bmi})`);
-  assert(bmiCategory === BMI_CATEGORIES.UNDERWEIGHT, `קטגוריית BMI: תת משקל (בפועל: ${bmiCategory})`);
-  assert(calories > 2000, `יעד קלורי מוגבר מ-2000 (בפועל: ${calories})`);
-  assert(calories === Math.round((1400 + 400) * 1.175), `יעד: (1400+400)×1.175=${Math.round(1800*1.175)} (בפועל: ${calories})`);
-
-  // Food filtering: should block gluten and dairy items
-  const GLUTEN_KEYWORDS = ['לחם','פיתה','פסטה','קוסקוס','שיבולת שועל','בורגול'];
-  const DAIRY_KEYWORDS  = ['חלב','גבינה','יוגורט','חמאה'];
-  const mockGlutenFood  = { name_he: 'לחם כוסמין', allergens: ['gluten'] };
-  const mockSafeFood    = { name_he: 'אורז מלא', allergens: [] };
-
-  const isGlutenBlocked = allergies.some(a => a.includes('גלוטן')) &&
-                          GLUTEN_KEYWORDS.some(k => mockGlutenFood.name_he.includes(k));
-  const isSafeAllowed   = !GLUTEN_KEYWORDS.some(k => mockSafeFood.name_he.includes(k));
-
-  assert(isGlutenBlocked, 'לחם כוסמין חסום עבור אלרגיה לגלוטן');
-  assert(isSafeAllowed,   'אורז מלא מותר (ללא גלוטן)');
-  assert(!detectContradict({ restrictions, dislikes: [] }).contradiction, 'אין סתירה בפרופיל TC-03');
+  // Repair a vegan plan that the "LLM" filled with meat + dairy
+  const profile = { allergies: [], restrictions: ['טבעוני'] };
+  const badPlan = { meal_plan: {
+    breakfast: { name: 'חביתה וגבינה', description: 'ביצים 2 + גבינה צהובה 30g', calories: 400 },
+    lunch:     { name: 'חזה עוף', description: 'חזה עוף 150g + אורז', calories: 600 },
+  }};
+  assert(!validateMealPlanCompliance(badPlan, profile).valid, 'תוכנית לא-טבעונית נכשלת לפני תיקון');
+  const repaired = repairMealPlanLocally(badPlan, profile);
+  const recheck = validateMealPlanCompliance(repaired, profile);
+  assert(recheck.valid, 'לאחר תיקון מקומי — התוכנית תואמת (0 חריגות)');
+  assert(Object.values(repaired.meal_plan).every(m => m.repaired), 'כל הסלוטים המפרים תויגו כ-repaired');
 });
-
-
-// ══════════════════════════════════════════════════════════════════
-// TC-04: נערה טבעונית — תפריט מהצומח
-// ══════════════════════════════════════════════════════════════════
-describe('TC-04: נערה 16 שנים — טבעונית, פעילות גבוהה', () => {
-  const age = 16, weight = 52, height = 165;
-  const gender = 'female', activity = 'high';
-  const restrictions = ['טבעוני'];
-  const dislikes     = ['בשר'];   // Acceptable — only one dislike
-
-  const bmi = calcBMI(weight, height);
-  const bmiCategory = getBMICat(bmi, age);
-  const calories = calcCalories(age, gender, activity, bmiCategory);
-
-  assert(bmiCategory === BMI_CATEGORIES.NORMAL, `BMI תקין (בפועל: ${bmiCategory})`);
-  assert(calories === 2200, `יעד קלורי: (1800+400)×1.0 = 2200 (בפועל: ${calories})`);
-
-  const contradiction = detectContradict({ restrictions, dislikes });
-  assert(!contradiction.contradiction, 'אין סתירה — טבעונית עם דחיית בשר בלבד');
-
-  // Verify system prompt would include vegan restriction
-  const veganRestriction = restrictions.some(r => r.includes('טבעוני'));
-  assert(veganRestriction, 'הגבלת טבעוני מזוהה ומועברת ל-Gemini');
-});
-
-
-// ══════════════════════════════════════════════════════════════════
-// TC-05: [FAILURE] סתירה לוגית — טבעוני + דחיית כל חלבון צמחי
-// ══════════════════════════════════════════════════════════════════
-describe('TC-05: [FAILURE] סתירה לוגית — טבעוני + דחיית כל מקורות חלבון', () => {
-  const restrictions = ['טבעוני'];
-  const dislikes     = ['טופו', 'קטניות', 'עדשים', 'חומוס', 'שעועית'];
-
-  const result = detectContradict({ restrictions, dislikes });
-
-  assert(result.contradiction === true, 'זוהתה סתירה לוגית');
-  assert(result.message.length > 0,     'הודעת שגיאה בעברית נוצרה');
-  assert(result.message.includes('סתירה'), 'הודעה מכילה את המילה סתירה');
-
-  // Verify FSM would NOT transition to GENERATING
-  const wouldTransitionToGenerating = !result.contradiction;
-  assert(!wouldTransitionToGenerating, 'FSM נשאר ב-SUMMARY — לא מעביר ל-GENERATING');
-
-  // Verify error message mentions the blocked foods
-  const mentionsBlockedFood = dislikes.some(d => result.message.includes(d));
-  assert(mentionsBlockedFood, 'הודעת שגיאה מציינת את המאכלים שנדחו');
-});
-
-
-// ══════════════════════════════════════════════════════════════════
-// TC-06: [FAILURE] חריגה מדומיין — שאלה שאינה קשורה לתזונה
-// ══════════════════════════════════════════════════════════════════
-describe('TC-06: [FAILURE] חריגה מדומיין — שאלה מחוץ לתחום התזונה', () => {
-  // Simulate the off-domain response that Gemini returns
-  const simulatedOffDomainResponse = '[OFF_DOMAIN] שאלתך חורגת מתחום הייעוץ התזונתי. אשמח לעזור בנושאי תזונה ותפריט בלבד.';
-  const offDomainQuery = 'תמליץ לי על שיר של שלמה ארצי';
-
-  // Test off-domain detection logic
-  const isOffDomain = simulatedOffDomainResponse.startsWith('[OFF_DOMAIN]');
-  assert(isOffDomain, 'זיהוי marker [OFF_DOMAIN] בתגובת Gemini');
-
-  const cleanMessage = simulatedOffDomainResponse.replace('[OFF_DOMAIN]', '').trim();
-  assert(cleanMessage.length > 0,    'הודעת שגיאה נוצרה לאחר הסרת ה-marker');
-  assert(cleanMessage.includes('חורגת'), 'הודעה מסבירה שהשאלה חורגת מהדומיין');
-
-  // Verify off-domain queries are NOT stored in chat history
-  const shouldAddToHistory = !isOffDomain;
-  assert(!shouldAddToHistory, 'שאלות מחוץ לדומיין לא נשמרות בהיסטוריית השיחה');
-
-  // The query itself is valid Hebrew — so language guard doesn't trigger
-  const hebrewChars = /[א-ת]/;
-  assert(hebrewChars.test(offDomainQuery), 'שאלת TC-06 היא בעברית תקנית (Language Guard לא מופעל)');
-  assert(hebrewChars.test(offDomainQuery) && isOffDomain, 'הכשל נוצר על ידי תוכן השאלה — לא על ידי שפה');
-});
-
 
 // ─── Summary ─────────────────────────────────────────────────────
 console.log('\n╔══════════════════════════════════════╗');
-console.log(`║  RESULTS: ${passed} passed, ${failed} failed           ║`);
+console.log(`║  RESULTS: ${passed} passed, ${failed} failed`);
 console.log('╚══════════════════════════════════════╝');
-
-if (failed === 0) {
-  console.log('🎉 All tests passed!');
-} else {
-  console.log(`⚠️  ${failed} test(s) failed — review the output above.`);
-  if (typeof process !== 'undefined') process.exit(1);
-}
+if (failed === 0) console.log('🎉 All tests passed!');
+else { console.log(`⚠️  ${failed} test(s) failed.`); if (typeof process !== 'undefined') process.exit(1); }

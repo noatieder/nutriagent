@@ -1,0 +1,7 @@
+﻿Stage,Item Count,Action
+1. Raw Data (USDA),166,Initial USDA download
+2. Remove duplicates,136,Removed 30 duplicate entries
+3. Remove missing values,121,Removed 15 rows with null nutritional values
+4. Remove outliers (DBSCAN),116,Flagged 6 outliers (DBSCAN -1)
+5. MinMax Normalization,116,"Scale [0,1] on 6 nutritional features"
+6. K-Means K=4,116,Assigned to 4 clusters (Silhouette Score: 0.582)

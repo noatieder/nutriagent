@@ -125,7 +125,9 @@ const APIKeyManager = Object.freeze({
 
   clear() { this.clearForProvider('groq'); },
 
-  isSet() { return true; },
+  // NOTE: the API key lives in sessionStorage (cleared on tab close). This is
+  // XSS-readable — acceptable for a client-side course demo, not for production.
+  isSet() { return this.isSetForProvider('groq'); },
 
   isSetForProvider(provider) {
     const key = this.getForProvider(provider);
@@ -303,7 +305,9 @@ async function sendGroqRequest(systemPrompt, conversationHistory, selectedModel,
     model,
     messages,
     temperature: GROQ_CONFIG.temperature,
-    ...(isJsonOutput ? { response_format: { type: 'json_object' }, max_tokens: 700 } : {}),
+    ...(isJsonOutput
+      ? { response_format: { type: 'json_object' }, max_tokens: 700 }
+      : { max_tokens: 500 }),   // cap free-form replies (follow-up chat) to bound cost
   };
 
   const L = window.NutriLogger;
@@ -536,6 +540,18 @@ async function generateMealPlan(profile, selectedModel, onProgress = () => {}) {
     const { valid: complianceValid, violations } = validateMealPlanCompliance(planJson, profile);
 
     if (!complianceValid) {
+      // Try a deterministic, token-free local repair before paying for an LLM retry.
+      const { repairMealPlanLocally } = window.NutriAgent;
+      if (typeof repairMealPlanLocally === 'function') {
+        onProgress('repair', `🔧 מתקן ${violations.length} חריגות מקומית (ללא קריאת API)…`);
+        const repaired = repairMealPlanLocally(planJson, profile);
+        const recheck  = validateMealPlanCompliance(repaired, profile);
+        if (recheck.valid) {
+          onProgress('complete', '🌿 תוכנית הארוחות מוכנה!');
+          return { success: true, planJson: repaired, violations: [], retryCount, repairedLocally: true };
+        }
+      }
+
       if (retryCount < GROQ_CONFIG.maxRetries) {
         lastViolations = violations;
         onProgress('retry', `⚠️ נמצאו ${violations.length} הפרות ציות. מנסה שוב (${retryCount + 1}/${GROQ_CONFIG.maxRetries})…`);
@@ -569,7 +585,7 @@ async function sendFollowupMessage(userQuery, profile, planJson, chatHistory = [
 
   const systemPrompt = buildFollowupSystemPrompt(profile, planJson);
 
-  const historyMessages = chatHistory.slice(-6).flatMap(turn => [
+  const historyMessages = chatHistory.slice(-3).flatMap(turn => [
     { role: 'user',      content: turn.question },
     { role: 'assistant', content: turn.answer   },
   ]);
