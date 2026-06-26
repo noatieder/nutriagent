@@ -19,3 +19,12 @@ secrets.*
 
 # Course instruction files
 instruction/
+
+# Dataset dumps — large & regenerable via datasets/*.py (keep scripts + small proof artifacts)
+datasets/00_raw/
+datasets/01_clean/01_s2_core_complete.csv
+datasets/01_clean/02_s4_valid.csv
+datasets/01_clean/03_s5_deduped.csv
+datasets/01_clean/04_s6_outliers_flagged.csv
+datasets/01_clean/05_s7_normalized.csv
+# kept (small, demonstrate the funnel): 06_curated_116, 07_curated_provenance, 08_pipeline_summary

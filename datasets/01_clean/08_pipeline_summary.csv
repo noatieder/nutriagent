@@ -1,0 +1,10 @@
+﻿stage,rows_in,rows_out,removed,action
+S0,41600,41600,0,Raw combined (Kaggle USDA 40k + USDA FDC API live)
+S1,41600,41598,2,"Standardize/trim names, drop blank names"
+S2,41598,40588,1010,Drop rows missing core macros (cal/protein/fat/carbs)
+S3,40588,40588,0,Impute null fiber/sugar -> 0 (USDA unmeasured)
+S4,40588,39056,1532,"Validity filter: per-100g physical bounds, no negatives"
+S5,39056,28565,10491,Deduplicate by normalized name (keep most complete)
+S6,28565,28565,0,"DBSCAN flag outliers (eps=1.5, min_samples=8): 68 flagged"
+S7,28565,28497,68,MinMax normalize 6 features on inliers (0-1)
+S8,28497,116,28381,Curated 116 final selection; 108/116 linked to a cleaned USDA source (score>=0.6)

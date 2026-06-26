@@ -1,0 +1,5 @@
+﻿Method,Description,Recommendation,Reason
+Cosine Similarity (no category),Measures angle between nutritional vectors — allows cross-category swaps,✅ SELECTED for NutriAgent,Best for finding nutritionally equivalent swaps regardless of food type
+Cosine Similarity (with category),Cosine within same food category only — limits to similar food types,❌ Too restrictive,Misses good alternatives from other categories
+Jaccard Similarity (no category),Set overlap of binarized nutritional values — less precise,❌ Lower accuracy,Binarization loses nutritional precision
+Jaccard Similarity (with category),Jaccard within category — most restrictive,❌ Most restrictive,Combines limitations of both methods

@@ -1,0 +1,5 @@
+﻿bmi_category,bmi_min,bmi_max,calorie_scale,note,min_age,bmr_formula,data_source
+תת משקל,0.0,18.5,1.175,+17.5% קלוריות,16,"Mifflin-St Jeor (male: +5, female: -161)",WHO Adult BMI Classification
+משקל תקין,18.5,25.0,1.0,ללא שינוי,16,"Mifflin-St Jeor (male: +5, female: -161)",WHO Adult BMI Classification
+עודף משקל,25.0,30.0,0.875,-12.5% קלוריות,16,"Mifflin-St Jeor (male: +5, female: -161)",WHO Adult BMI Classification
+השמנת יתר,30.0,99.0,0.825,-17.5% קלוריות,16,"Mifflin-St Jeor (male: +5, female: -161)",WHO Adult BMI Classification

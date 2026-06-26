@@ -1,0 +1,117 @@
+﻿curated_id,curated_name_en,curated_name_he,curated_calories,match_score,matched_source,matched_source_id,matched_raw_name,raw_calories
+spinach_raw,Spinach raw,תרד טרי,23,0.994,kaggle_usda_2026,168462,"Spinach, raw",97.0
+romaine_lettuce,Romaine lettuce,חסה רומנית,17,0.694,kaggle_usda_2026,2346389,"Lettuce, romaine, green, raw",17.5
+cucumber,Cucumber,מלפפון,15,0.753,kaggle_usda_2026,169225,"Cucumber, peeled, raw",10.0
+tomato,Tomato,עגבנייה,18,0.821,kaggle_usda_2026,1999634,"Tomato, roma",19.0
+apple,Apple,תפוח עץ,52,0.672,kaggle_usda_2026,175032,"Strudel, apple",274.0
+banana,Banana,בננה,89,0.686,kaggle_usda_2026,169394,"Pepper, banana, raw",113.0
+watermelon,Watermelon,אבטיח,30,0.893,kaggle_usda_2026,167765,"Watermelon, raw",127.0
+orange,Orange,תפוז,47,0.704,kaggle_usda_2026,169103,"Orange peel, raw",97.0
+strawberry,Strawberry,תות שדה,32,0.765,kaggle_usda_2026,173045,"Guavas, strawberry, raw",69.0
+blueberry,Blueberry,אוכמניות,57,0.685,kaggle_usda_2026,173781,SILK Blueberry soy yogurt,368.0
+carrot,Carrot,גזר,41,0.683,kaggle_usda_2026,170491,"Carrot juice, canned",40.0
+broccoli,Broccoli,ברוקולי,34,0.88,kaggle_usda_2026,170379,"Broccoli, raw",34.0
+zucchini,Zucchini,קישוא,17,0.696,kaggle_usda_2026,168565,"Squash, zucchini, baby, raw",21.0
+chicken_broth_clear,Clear chicken broth,מרק עוף צלול,12,0.721,kaggle_usda_2026,174536,"Soup, chicken broth, ready-to-serve",6.0
+grapes,Grapes,ענבים,67,0.654,kaggle_usda_2026,173040,"Grapes, muscadine, raw",57.0
+cherry_tomato,Cherry tomato,עגבניית שרי,18,0.764,kaggle_usda_2026,167807,"Cherry juice, tart",248.0
+cabbage_raw,Cabbage raw,כרוב טרי,25,0.994,kaggle_usda_2026,169975,"Cabbage, raw",103.0
+cauliflower,Cauliflower,כרובית,25,0.908,kaggle_usda_2026,169986,"Cauliflower, raw",25.0
+red_bell_pepper,Red bell pepper,גמבה אדומה,31,0.716,kaggle_usda_2026,2258588,"Peppers, bell, green, raw",19.7
+onion_raw,Onion raw,בצל,40,0.959,kaggle_usda_2026,170000,"Onions, raw",166.0
+beet_cooked,Beet cooked,סלק מבושל,44,0.837,kaggle_usda_2026,169746,"Spelt, cooked",127.0
+pear,Pear,אגס,57,0.597,,,(no confident match — chef-authored),
+kiwi,Kiwi fruit,קיווי,61,0.656,usda_fdc_api,171357,"Babyfood, juice, mixed fruit",47.0
+mango,Mango,מנגו,60,0.633,kaggle_usda_2026,167785,"Mango nectar, canned",212.0
+melon,Cantaloupe melon,מלון,34,0.749,kaggle_usda_2026,169092,"Melons, cantaloupe, raw",141.0
+celery,Celery,סלרי,14,0.85,kaggle_usda_2026,169988,"Celery, raw",14.0
+plum,Plum,שזיף,46,0.57,,,(no confident match — chef-authored),
+kohlrabi,Kohlrabi,קולרבי,27,0.88,kaggle_usda_2026,168424,"Kohlrabi, raw",27.0
+parsley_fresh,Parsley fresh,פטרוזיליה,36,0.991,kaggle_usda_2026,170416,"Parsley, fresh",151.0
+spinach_frozen,Spinach frozen,תרד קפוא,21,0.827,kaggle_usda_2026,1999633,"Spinach, mature",21.6
+almond_milk_unsweetened,Unsweetened almond milk,חלב שקדים ללא סוכר,17,0.822,kaggle_usda_2026,175223,"SILK Unsweetened, soymilk",138.0
+persimmon,Persimmon,אפרסמון,70,0.0,,,(no confident match — chef-authored),
+fig_fresh,Fresh fig,תאנה טרייה,74,0.665,usda_fdc_api,172232,"Basil, fresh",23.0
+purple_cabbage,Purple cabbage,כרוב סגול,31,0.728,kaggle_usda_2026,169975,"Cabbage, raw",103.0
+chicken_breast,Chicken breast,חזה עוף,165,0.848,kaggle_usda_2026,173858,Chicken spread,158.0
+tuna_water,Tuna in water,טונה במים,116,0.665,kaggle_usda_2026,175299,"Game meat, buffalo, water, raw",99.0
+cod_fillet,Cod fillet,פילה קוד,82,0.695,kaggle_usda_2026,174476,"Emu, fan fillet, raw",103.0
+egg_whites,Egg whites,חלבוני ביצה,52,0.814,kaggle_usda_2026,172183,"Egg, white, raw, fresh",52.0
+turkey_breast,Turkey breast,חזה הודו,135,0.747,kaggle_usda_2026,171505,"Turkey, Ground, raw",148.0
+salmon_fillet,Salmon fillet,פילה סלמון,208,0.73,kaggle_usda_2026,174476,"Emu, fan fillet, raw",103.0
+low_fat_cottage,Low fat cottage 5%,גבינת קוטג׳ 5%,72,0.65,kaggle_usda_2026,173439,"Cheese, low fat, cheddar or colby",173.0
+greek_yogurt_0,Greek yogurt 0%,יוגורט יווני 0%,59,0.693,kaggle_usda_2026,167722,Tofu yogurt,394.0
+lentils_cooked,Lentils cooked,עדשים מבושלות,116,0.823,kaggle_usda_2026,168871,"Millet, cooked",119.0
+chickpeas_cooked,Chickpeas cooked,חומוס מבושל,164,0.767,kaggle_usda_2026,169746,"Spelt, cooked",127.0
+tofu_firm,Firm tofu,טופו קשה,144,0.669,kaggle_usda_2026,173788,HOUSE FOODS Premium Firm Tofu,85.0
+whole_egg,Whole egg,ביצה שלמה,155,0.675,kaggle_usda_2026,172673,"Bread, egg",287.0
+milk_1pct,Milk 1% fat,חלב 1% שומן,46,0.781,kaggle_usda_2026,2259792,"Buttermilk, low fat",42.9
+sardines_water,Sardines in water,סרדינים במים,115,0.664,kaggle_usda_2026,175158,"Fish, tuna, white, canned in water, drained solids",128.0
+sea_bass_fillet,Sea bass fillet,פילה לברק,97,0.723,kaggle_usda_2026,174476,"Emu, fan fillet, raw",103.0
+white_beans_cooked,White beans cooked,שעועית לבנה מבושלת,127,0.809,kaggle_usda_2026,168873,"Oat bran, cooked",40.0
+white_cheese_5pct,White soft cheese 5%,גבינה לבנה 5%,87,0.698,kaggle_usda_2026,173869,"Liver cheese, pork",304.0
+liquid_egg_white,Liquid egg whites,חלבון ביצה נוזלי,52,0.733,kaggle_usda_2026,172183,"Egg, white, raw, fresh",52.0
+mullet_fillet,Mullet fish fillet,פילה מוסר ים,117,0.761,kaggle_usda_2026,174476,"Emu, fan fillet, raw",103.0
+tilapia_fillet,Tilapia fillet,פילה אמנון,96,0.713,kaggle_usda_2026,2684442,"Fish, tilapia, farm raised, raw",100.0
+yellow_cheese_9pct,Yellow cheese 9%,גבינה צהובה 9%,160,0.712,kaggle_usda_2026,173869,"Liver cheese, pork",304.0
+bulgarian_cheese_5pct,Bulgarian cheese 5%,גבינה בולגרית 5%,87,0.712,kaggle_usda_2026,171629,Ham and cheese spread,245.0
+hummus_spread,Hummus spread,חומוס ממרח ביתי,177,0.829,kaggle_usda_2026,172454,"Hummus, home prepared",177.0
+shrimp_cooked,Shrimp cooked,שרימפס מבושל,99,0.807,kaggle_usda_2026,175180,"Crustaceans, shrimp, cooked",99.0
+beef_lean_5pct,Lean ground beef 5%,בשר בקר טחון 5%,164,0.755,kaggle_usda_2026,175290,"Veal, ground, raw",197.0
+edamame_cooked,Edamame cooked,אדממה מבושלת,121,0.816,kaggle_usda_2026,172467,"Tempeh, cooked",195.0
+baked_chicken_schnitzel,Baked chicken schnitzel,שניצל עוף אפוי,162,0.731,kaggle_usda_2026,172928,"Pate, chicken liver, canned",201.0
+tempeh,Tempeh,טמפה,192,1.0,kaggle_usda_2026,174272,Tempeh,192.0
+canned_mackerel,Canned mackerel,מקרל בשימורים,156,0.689,kaggle_usda_2026,173330,"Beef stew, canned entree",99.0
+cottage_cheese_9pct,Cottage cheese 9%,גבינת קוטג׳ 9%,115,0.708,kaggle_usda_2026,169078,"Cheese, cottage, with vegetables",95.0
+vegetable_shakshuka,Vegetable shakshuka,שקשוקה ירקות,60,0.685,kaggle_usda_2026,169277,"Salsify, (vegetable oyster), raw",82.0
+olive_oil,Olive oil,שמן זית,884,0.589,,,(no confident match — chef-authored),
+avocado,Avocado,אבוקדו,160,0.733,kaggle_usda_2026,173573,"Oil, avocado",884.0
+walnuts,Walnuts,אגוזי מלך,654,0.653,kaggle_usda_2026,170186,"Nuts, walnuts, black, dried",619.0
+almonds,Almonds,שקדים,579,0.842,kaggle_usda_2026,170567,"Nuts, almonds",579.0
+tahini_raw,Raw tahini,טחינה גולמית,595,0.607,usda_fdc_api,171706,"Avocados, raw, California",167.0
+peanut_butter_natural,Natural peanut butter,חמאת בוטנים טבעית,588,0.769,kaggle_usda_2026,2262072,"Peanut butter, creamy",589.0
+cashews,Cashews,קשיו,553,0.0,,,(no confident match — chef-authored),
+flaxseeds,Flaxseeds,זרעי פשתן,534,0.0,,,(no confident match — chef-authored),
+chia_seeds,Chia seeds,זרעי צ׳יה,486,0.775,kaggle_usda_2026,170554,"Seeds, chia seeds, dried",486.0
+sunflower_seeds,Sunflower seeds,גרעיני חמנייה,584,0.767,kaggle_usda_2026,170562,"Seeds, sunflower seed kernels, dried",584.0
+pumpkin_seeds,Pumpkin seeds,גרעיני דלעת,559,0.735,kaggle_usda_2026,2515380,"Seeds, pumpkin seeds (pepitas), raw",515.0
+almond_butter,Natural almond butter,ממרח שקדים טבעי,614,0.709,kaggle_usda_2026,2261420,"Flour, almond",578.0
+peanuts_raw,Raw peanuts,בוטנים גולמיים,567,0.761,kaggle_usda_2026,2515376,"Peanuts, raw",551.0
+brazil_nuts,Brazil nuts,אגוז ברזיל,656,0.777,kaggle_usda_2026,2515373,"Nuts, brazilnuts, raw",621.0
+sesame_oil,Sesame oil,שמן שומשום,884,0.599,,,(no confident match — chef-authored),
+coconut_shredded,Shredded coconut,קוקוס מגורד,660,0.658,kaggle_usda_2026,330458,"Oil, coconut",833.0
+pecan,Pecans,פקאן,691,0.823,kaggle_usda_2026,170182,"Nuts, pecans",691.0
+dark_chocolate_85,Dark chocolate 85%,שוקולד מריר 85%,598,0.701,kaggle_usda_2026,169592,"Candies, SPECIAL DARK Chocolate Bar",556.0
+hemp_seeds,Hemp seeds,זרעי המפ,553,0.737,kaggle_usda_2026,170148,"Seeds, hemp seed, hulled",553.0
+brown_rice_cooked,Brown rice cooked,אורז מלא מבושל,216,0.84,kaggle_usda_2026,168897,"Wild rice, cooked",101.0
+quinoa_cooked,Quinoa cooked,קינואה מבושלת,120,1.0,kaggle_usda_2026,168917,"Quinoa, cooked",120.0
+oats_rolled,Rolled oats,שיבולת שועל,389,0.642,kaggle_usda_2026,2346396,"Oats, whole grain, rolled, old fashioned",379.0
+spelt_bread,Spelt bread,לחם כוסמין,243,0.782,kaggle_usda_2026,169746,"Spelt, cooked",127.0
+sweet_potato_baked,Sweet potato baked,בטטה אפויה,90,0.816,kaggle_usda_2026,169303,"Sweet potato leaves, raw",42.0
+whole_wheat_pita,Whole wheat pita,פיתה מקמח מלא,265,0.721,kaggle_usda_2026,172749,"Crackers, whole-wheat",427.0
+buckwheat_cooked,Buckwheat cooked,כוסמת מבושלת,92,0.786,kaggle_usda_2026,170686,"Buckwheat groats, roasted, cooked",385.0
+corn_cooked,Corn cooked,תירס מבושל,96,0.845,kaggle_usda_2026,168873,"Oat bran, cooked",40.0
+whole_pasta_cooked,Whole wheat pasta cooked,פסטה מחיטה מלאה,124,0.822,kaggle_usda_2026,169744,"Wheat, khorasan, cooked",132.0
+rye_bread,Whole grain rye bread,לחם שיפון מלא,259,0.748,kaggle_usda_2026,2710830,"Khorasan, grain, dry, raw",348.0
+couscous_cooked,Couscous cooked,קוסקוס מבושל,112,1.0,kaggle_usda_2026,169700,"Couscous, cooked",112.0
+potato_boiled,Boiled potato,תפוח אדמה מבושל,78,0.817,kaggle_usda_2026,167943,"Bread, potato",266.0
+basmati_rice_cooked,Basmati rice cooked,אורז בסמטי מבושל,121,0.837,kaggle_usda_2026,168897,"Wild rice, cooked",101.0
+polenta_cooked,Polenta cooked,פולנטה מבושלת,70,0.839,kaggle_usda_2026,169746,"Spelt, cooked",127.0
+barley_cooked,Barley cooked,שעורה מבושלת,123,0.859,usda_fdc_api,170285,"Barley, pearled, cooked",123.0
+black_lentils_cooked,Black lentils cooked,עדשים שחורות,101,0.777,kaggle_usda_2026,168871,"Millet, cooked",119.0
+fava_beans_cooked,Fava beans cooked,פול מבושל,110,0.827,kaggle_usda_2026,168873,"Oat bran, cooked",40.0
+green_peas_cooked,Green peas cooked,אפונה ירוקה,84,0.787,usda_fdc_api,170285,"Barley, pearled, cooked",123.0
+whole_wheat_bread,Whole wheat bread,לחם מחיטה מלאה,247,0.738,kaggle_usda_2026,171850,"Bread, wheat, sprouted",188.0
+white_rice_cooked,White rice cooked,אורז לבן מבושל,130,0.897,kaggle_usda_2026,168897,"Wild rice, cooked",101.0
+oatmeal_cooked,Oatmeal cooked,דייסת שיבולת שועל,71,0.85,kaggle_usda_2026,168873,"Oat bran, cooked",40.0
+whole_grain_cornflakes,Whole grain cornflakes,קורנפלקס מחיטה מלאה,356,0.706,kaggle_usda_2026,2346397,"Oats, whole grain, steel cut",379.0
+muesli_natural,Natural muesli,מוזלי טבעי,368,0.531,,,(no confident match — chef-authored),
+dates_dried,Dried dates,תמרים יבשים,282,0.701,usda_fdc_api,168993,"Agave, dried (Southwest)",341.0
+tortilla_whole_wheat,Whole wheat tortilla,טורטייה מחיטה מלאה,218,0.685,kaggle_usda_2026,172690,"Bread, whole-wheat, prepared from recipe",278.0
+baked_falafel,Baked falafel,פלאפל אפוי,180,0.644,usda_fdc_api,168128,"Beans, baked, canned, no salt added",105.0
+whey_isolate_90,Whey protein isolate 90%,אבקת חלבון ווי 90%,370,0.65,kaggle_usda_2026,173167,"Beverages, ABBOTT, EAS whey protein powder",385.0
+palm_oil_refined,Refined palm oil,שמן דקלים מזוקק,884,0.652,kaggle_usda_2026,172331,"Shortening frying (heavy duty), palm (hydrogenated)",884.0
+refined_glucose_syrup,Refined glucose syrup,סירופ גלוקוז מזוקק,316,0.664,kaggle_usda_2026,174117,"Beverages, chocolate syrup",279.0
+mass_gainer_powder,Mass gainer powder,אבקת מאס גיינר,390,0.77,kaggle_usda_2026,171325,"Spices, garlic powder",331.0
+industrial_margarine,Industrial margarine trans fats,מרגרינה תעשייתית,719,0.66,kaggle_usda_2026,171441,"Oil, industrial, cottonseed, fully hydrogenated",884.0
+sweetened_condensed_milk,Sweetened condensed milk,חלב מרוכז ממותק,321,0.705,kaggle_usda_2026,171275,"Milk, canned, condensed, sweetened",321.0

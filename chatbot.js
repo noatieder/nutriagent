@@ -61,6 +61,10 @@ const ACTIVITY_LEVELS = Object.freeze({
            bmi < 30.0  → עודף משקל (Overweight)
            bmi >= 30.0 → השמנת יתר (Obesity)
 ============================================================ */
+// NutriAgent targets users aged 16+ (adults & older teens) → adult BMI/BMR apply.
+const MIN_AGE = 16;
+const MAX_AGE = 120;
+
 const ADULT_BMI_THRESHOLDS = Object.freeze({
   UNDERWEIGHT: 18.5,
   NORMAL:      25.0,
@@ -1152,48 +1156,41 @@ function cosineSimilarity(vecA, vecB) {
  * @param {number}   topN             — number of candidates to return (default 3)
  * @returns {Array<{ item: object, score: number }>} sorted descending by score
  */
+// ── Relationship index (KG-lite) ──────────────────────────────────
+// Precomputed at load: for every food, its same-cluster peers ranked by
+// cosine similarity. Turns each swap query into an O(1) lookup + a cheap
+// compliance filter, instead of an O(n²) rescan. Cross-cluster pairs are
+// never indexed → cross-cluster substitution stays architecturally impossible.
+const FOOD_BY_ID = new Map(FOOD_DATABASE.map(f => [f.id, f]));
+const SWAP_INDEX = (() => {
+  const index = {};
+  for (const src of FOOD_DATABASE) {
+    const v = getNutritionalVector(src);
+    index[src.id] = FOOD_DATABASE
+      .filter(t => t.id !== src.id && t.cluster === src.cluster)
+      .map(t => ({ id: t.id, score: cosineSimilarity(v, getNutritionalVector(t)) }))
+      .sort((a, b) => b.score - a.score);
+  }
+  return index;
+})();
+
 function findSwapCandidates(sourceItemId, userProfile, topN = 3) {
-  const sourceItem = FOOD_DATABASE.find(f => f.id === sourceItemId);
-  if (!sourceItem) {
+  const ranked = SWAP_INDEX[sourceItemId];
+  if (!ranked) {
     console.warn(`[SwapEngine] Source item not found: ${sourceItemId}`);
     return [];
   }
-
-  const sourceCluster = sourceItem.cluster;
-  const sourceVector  = getNutritionalVector(sourceItem);
-
-  const candidates = FOOD_DATABASE.filter(item => {
-    if (item.id === sourceItemId)         return false; // exclude self
-    if (item.cluster !== sourceCluster)   return false; // CROSS-CLUSTER PREVENTION
-
-    // Allergen check
-    if (userProfile.allergies && userProfile.allergies.length > 0) {
-      const normalizedAllergies = userProfile.allergies.map(a => a.toLowerCase());
-      const conflict = item.allergens.some(a => normalizedAllergies.includes(a.toLowerCase()));
-      if (conflict) return false;
-    }
-
-    // Dietary restriction check
-    if (userProfile.restrictions && userProfile.restrictions.length > 0) {
-      const normalizedRestrictions = userProfile.restrictions.map(r => r.toLowerCase());
-      for (const restriction of normalizedRestrictions) {
-        const mapped = RESTRICTION_ALIASES[restriction] || restriction;
-        if (mapped && !item.restrictions.includes(mapped)) return false;
-      }
-    }
-
-    return true;
-  });
-
-  // Score each candidate via cosine similarity
-  const scored = candidates.map(item => ({
-    item,
-    score: cosineSimilarity(sourceVector, getNutritionalVector(item)),
-  }));
-
-  // Sort descending by score, return top N
-  scored.sort((a, b) => b.score - a.score);
-  return scored.slice(0, topN);
+  // Filter the precomputed ranking by the user's allergies/restrictions using
+  // the authoritative flag check (handles Hebrew + English correctly).
+  const profile = { allergies: userProfile.allergies || [], restrictions: userProfile.restrictions || [] };
+  const out = [];
+  for (const { id, score } of ranked) {
+    const item = FOOD_BY_ID.get(id);
+    if (!isFoodCompliant(item, profile)) continue;
+    out.push({ item, score });
+    if (out.length >= topN) break;
+  }
+  return out;
 }
 
 /* ============================================================
@@ -1249,19 +1246,20 @@ function detectContradiction(profile) {
   const isVegan      = restrictions.some(r => r.includes('טבעוני') || r.includes('vegan'));
   const isVegetarian = restrictions.some(r => r.includes('צמחוני') || r.includes('vegetarian'));
 
-  // Vegan source keywords — if all are rejected it's impossible
-  const veganProteinSources = ['טופו', 'קטניות', 'עדשים', 'חומוס', 'שעועית', 'אפונה', 'tofu', 'lentils', 'legumes'];
-  const veganFatSources     = ['אגוזים', 'שקדים', 'אבוקדו', 'טחינה', 'nuts', 'avocado', 'tahini'];
+  // Core plant-protein staples for a vegan diet (Hebrew, de-duplicated so
+  // counting isn't inflated by he/en synonyms). Losing most of these makes
+  // a balanced vegan plan impossible.
+  const veganProteinSources = ['טופו', 'קטניות', 'עדשים', 'חומוס', 'שעועית', 'אפונה', 'אדממה', 'טמפה'];
 
   if (isVegan) {
     const blockedProteins = veganProteinSources.filter(src =>
       dislikes.some(d => d.includes(src) || src.includes(d))
     );
-    const blockedFats = veganFatSources.filter(src =>
-      dislikes.some(d => d.includes(src) || src.includes(d))
-    );
+    const remaining = veganProteinSources.length - blockedProteins.length;
 
-    if (blockedProteins.length >= 4) {
+    // Contradiction when ≥3 staples are rejected OR fewer than 2 remain —
+    // either way there isn't enough of a protein base to build a plan.
+    if (blockedProteins.length >= 3 || remaining < 2) {
       return {
         contradiction: true,
         message:
@@ -1441,11 +1439,11 @@ class NutriAgentFSM {
         { type: 'validation' }
       );
     }
-    if (age < 16 || age > 120) {
+    if (age < MIN_AGE || age > MAX_AGE) {
       return this._response(
-        `NutriAgent מיועד למשתמשים מגיל **16 ומעלה**.\n` +
+        `NutriAgent מיועד למשתמשים מגיל **${MIN_AGE} ומעלה**.\n` +
         `הגיל שהוזן (${age}) אינו בטווח הנתמך.\n` +
-        `אנא הזן גיל בין 16 ל-120.`,
+        `אנא הזן גיל בין ${MIN_AGE} ל-${MAX_AGE}.`,
         { type: 'validation' }
       );
     }
@@ -2058,11 +2056,19 @@ class NutriAgentFSM {
 ============================================================ */
 
 const GLUTEN_KEYWORDS  = ['חיטה','שיבולת שועל','לחם','פיתה','פסטה','קוסקוס','סולת','עוגה','עוגיה','קמח','לביבה','פנקייק','קרקר','מצה','בורגול','כוסמין'];
-const LACTOSE_KEYWORDS = ['חלב','גבינה','יוגורט','שמנת','קצפת','חמאה','מוצרלה','פרמזן','בולגרית','קשקבל','קוטג'];
-const MEAT_KEYWORDS    = ['עוף','חזה עוף','שניצל','הודו','בקר','כבש','טלה','חזיר','אווז'];
-const FISH_KEYWORDS    = ['סלמון','טונה','קוד','לברק','אמנון','מוסר','סרדין','מקרל','שרימפס','דג ','דגים','פילה'];
-const EGG_KEYWORDS     = ['ביצה','ביצים','ביצ'];
-const MAIN_PROTEINS    = ['עוף','הודו','בקר','סלמון','טונה','קוד','לברק','אמנון','שרימפס','ביצ','טופו','עדשים','חומוס מבו'];
+const LACTOSE_KEYWORDS = ['חלב','גבינה','יוגורט','שמנת','קצפת','חמאה','מוצרלה','פרמזן','בולגרית','קשקבל','קוטג׳','קוטג'];
+const MEAT_KEYWORDS    = ['עוף','שניצל','הודו','בקר','כבש','טלה','חזיר','אווז'];
+const FISH_KEYWORDS    = ['סלמון','טונה','קוד','לברק','אמנון','מוסר','סרדין','מקרל','שרימפס','דג','דגים'];
+const EGG_KEYWORDS     = ['ביצה','ביצים','חביתה','אומלט'];
+const MAIN_PROTEINS    = ['עוף','הודו','בקר','סלמון','טונה','קוד','לברק','אמנון','שרימפס','ביצה','טופו','עדשים','חומוס'];
+
+// Hebrew letter range — used for whole-word matching so 'דג' won't match inside
+// other words and 'פילה' (fillet) no longer false-flags non-fish dishes.
+const HEB_RANGE = 'א-ת';
+function keywordHit(text, kw) {
+  const esc = kw.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  return new RegExp(`(^|[^${HEB_RANGE}])${esc}($|[^${HEB_RANGE}])`).test(text);
+}
 
 // Allergen → keywords to detect in meal text
 const ALLERGEN_MAP = {
@@ -2070,8 +2076,8 @@ const ALLERGEN_MAP = {
   'ביצים': EGG_KEYWORDS, 'eggs': EGG_KEYWORDS,
   'חלב': LACTOSE_KEYWORDS, 'dairy': LACTOSE_KEYWORDS,
   'גלוטן': GLUTEN_KEYWORDS, 'gluten': GLUTEN_KEYWORDS,
-  'אגוזים': ['אגוז','שקד','פקאן','קשיו','ברזיל','פיסטוק'], 'tree-nuts': ['אגוז','שקד','פקאן','קשיו','ברזיל'],
-  'בוטנים': ['בוטנ'], 'peanuts': ['בוטנ'],
+  'אגוזים': ['אגוז','אגוזים','שקד','שקדים','פקאן','קשיו','ברזיל','פיסטוק'], 'tree-nuts': ['אגוז','אגוזים','שקד','שקדים','פקאן','קשיו','ברזיל'],
+  'בוטנים': ['בוטן','בוטנים'], 'peanuts': ['בוטן','בוטנים'],
   'שומשום': ['שומשום','טחינה'], 'sesame': ['שומשום','טחינה'],
   'סויה': ['סויה','טופו','אדממה','טמפה'], 'soy': ['סויה','טופו','אדממה','טמפה'],
 };
@@ -2098,35 +2104,143 @@ function validateMealPlanCompliance(planJson, profile) {
 
     if (isGlutenFree) {
       for (const kw of GLUTEN_KEYWORDS) {
-        if (text.includes(kw)) { violations.push(`גלוטן ב-${slot}: "${kw}" אסור`); break; }
+        if (keywordHit(text, kw)) { violations.push(`גלוטן ב-${slot}: "${kw}" אסור`); break; }
       }
     }
     if (isLactoseFree) {
       for (const kw of LACTOSE_KEYWORDS) {
-        if (text.includes(kw)) { violations.push(`לקטוז ב-${slot}: "${kw}" אסור`); break; }
+        if (keywordHit(text, kw)) { violations.push(`לקטוז ב-${slot}: "${kw}" אסור`); break; }
       }
     }
     if (isVegan) {
       const veganBanned = [...MEAT_KEYWORDS, ...FISH_KEYWORDS, ...EGG_KEYWORDS, ...LACTOSE_KEYWORDS, 'דבש'];
       for (const kw of veganBanned) {
-        if (text.includes(kw)) { violations.push(`טבעוני ב-${slot}: "${kw}" אסור`); break; }
+        if (keywordHit(text, kw)) { violations.push(`טבעוני ב-${slot}: "${kw}" אסור`); break; }
       }
     }
     if (isVegetarian) {
       for (const kw of [...MEAT_KEYWORDS, ...FISH_KEYWORDS]) {
-        if (text.includes(kw)) { violations.push(`צמחוני ב-${slot}: "${kw}" אסור`); break; }
+        if (keywordHit(text, kw)) { violations.push(`צמחוני ב-${slot}: "${kw}" אסור`); break; }
       }
     }
 
     for (const allergen of allergies) {
       const keywords = ALLERGEN_MAP[allergen] || [];
       for (const kw of keywords) {
-        if (text.includes(kw)) { violations.push(`אלרגיה (${allergen}) ב-${slot}: "${kw}" אסור`); break; }
+        if (keywordHit(text, kw)) { violations.push(`אלרגיה (${allergen}) ב-${slot}: "${kw}" אסור`); break; }
       }
     }
   }
 
   return { valid: violations.length === 0, violations };
+}
+
+/* ============================================================
+   SECTION 14B — DETERMINISTIC LOCAL REPAIR (token-free)
+   When the LLM plan violates a constraint, fix the offending
+   slot(s) locally from the food DB instead of paying for an
+   LLM retry. Guarantees compliance: each replacement is both
+   flag-compliant AND re-passes the keyword validator.
+============================================================ */
+
+// Map a user allergy (he/en) → the DB allergen flag it forbids.
+const ALLERGY_TO_FLAG = Object.freeze({
+  'גלוטן': 'gluten', 'חיטה': 'gluten', 'gluten': 'gluten',
+  'חלב': 'dairy', 'לקטוז': 'dairy', 'גבינה': 'dairy', 'dairy': 'dairy', 'lactose': 'dairy',
+  'דגים': 'fish', 'דג': 'fish', 'fish': 'fish',
+  'ביצים': 'eggs', 'ביצה': 'eggs', 'eggs': 'eggs',
+  'אגוזים': 'tree-nuts', 'שקדים': 'tree-nuts', 'tree-nuts': 'tree-nuts', 'nuts': 'tree-nuts',
+  'בוטנים': 'peanuts', 'peanuts': 'peanuts',
+  'שומשום': 'sesame', 'sesame': 'sesame',
+  'סויה': 'soy', 'soy': 'soy',
+  'שרימפס': 'shellfish', 'shellfish': 'shellfish',
+});
+
+function allergyFlags(allergies) {
+  return [...new Set((allergies || [])
+    .map(a => ALLERGY_TO_FLAG[String(a).toLowerCase().trim()])
+    .filter(Boolean))];
+}
+
+function restrictionFlags(restrictions) {
+  const flags = new Set();
+  for (const r of restrictions || []) {
+    const low = String(r).toLowerCase().trim();
+    if (RESTRICTION_ALIASES[r]) flags.add(RESTRICTION_ALIASES[r]);
+    if (low.includes('טבעוני') || low.includes('vegan'))       flags.add('vegan');
+    if (low.includes('צמחוני') || low.includes('vegetarian'))  flags.add('vegetarian');
+    if (low.includes('גלוטן')  || low.includes('gluten'))      flags.add('gluten-free');
+    if (low.includes('לקטוז')  || low.includes('lactose'))     flags.add('lactose-free');
+    if (low.includes('כשר')    || low.includes('kosher'))      flags.add('kosher');
+  }
+  return [...flags];
+}
+
+/**
+ * True if a DB food respects every allergy + restriction in the profile,
+ * judged by the food's own allergen/restriction FLAGS (authoritative).
+ */
+function isFoodCompliant(item, profile) {
+  const aFlags = allergyFlags(profile.allergies);
+  if (item.allergens.some(al => aFlags.includes(al))) return false;
+  const rFlags = restrictionFlags(profile.restrictions);
+  return rFlags.every(f => item.restrictions.includes(f));
+}
+
+// Preferred cluster order per meal slot (protein for mains, light for snacks).
+const SLOT_CLUSTER_PREF = Object.freeze({
+  breakfast:       [1, 0, 3],
+  morning_snack:   [0, 2],
+  lunch:           [1, 3, 0],
+  afternoon_snack: [0, 2],
+  dinner:          [1, 0, 3],
+  evening_snack:   [0, 2],
+});
+
+/**
+ * Pick a compliant DB food for a slot, scaled to the target calories.
+ * Only returns a food whose resulting text also passes the keyword
+ * validator for this profile (defence in depth). Null if none fits.
+ */
+function pickReplacementFood(profile, slot, targetCal) {
+  const pref = SLOT_CLUSTER_PREF[slot] || [1, 0, 3];
+  const compliant = FOOD_DATABASE.filter(f => isFoodCompliant(f, profile));
+  const pool = (compliant.filter(f => pref.includes(f.cluster)).length ? compliant.filter(f => pref.includes(f.cluster)) : compliant)
+    .slice()
+    .sort((a, b) =>
+      (pref.indexOf(a.cluster) - pref.indexOf(b.cluster)) ||
+      (b.per100g.protein - a.per100g.protein));
+
+  for (const item of pool) {
+    const per = (item.per100g.calories / 100) || 1;
+    let grams = Math.round((Number(targetCal) || 200) / per);
+    grams = Math.max(30, Math.min(grams, 400));
+    const candidate = { name: item.name, description: `${item.name} ${grams}g`, calories: Number(targetCal) || Math.round(per * grams) };
+    const check = validateMealPlanCompliance({ meal_plan: { [slot]: candidate } }, profile);
+    if (check.valid) return { item, grams, calories: candidate.calories };
+  }
+  return null;
+}
+
+/**
+ * Repair any violating slots in-place using the food DB. Returns the
+ * (possibly modified) plan. Slots that already comply are untouched.
+ */
+function repairMealPlanLocally(planJson, profile) {
+  if (!planJson || !planJson.meal_plan) return planJson;
+  for (const [slot, meal] of Object.entries(planJson.meal_plan)) {
+    const { valid } = validateMealPlanCompliance({ meal_plan: { [slot]: meal } }, profile);
+    if (valid) continue;
+    const rep = pickReplacementFood(profile, slot, Number(meal.calories) || 200);
+    if (!rep) continue;
+    meal.name         = rep.item.name;
+    meal.description  = `${rep.item.name} ${rep.grams}g`;
+    meal.calories     = rep.calories;
+    meal.food_item_ids = [rep.item.id];
+    meal.cluster_tags  = KMEANS_CLUSTERS[rep.item.cluster] ? [KMEANS_CLUSTERS[rep.item.cluster].nameShort] : [];
+    meal.repaired      = true;
+  }
+  return planJson;
 }
 
 /* ============================================================
@@ -2138,8 +2252,8 @@ function validateMealPlanCompliance(planJson, profile) {
 // Singleton FSM instance
 const nutriAgentFSM = new NutriAgentFSM();
 
-// Freeze & expose to global scope for inter-module access
-window.NutriAgent = Object.freeze({
+// Public API surface — shared by browser (window) and Node (module.exports)
+const NUTRIAGENT_EXPORTS = Object.freeze({
   // FSM instance
   fsm: nutriAgentFSM,
 
@@ -2147,6 +2261,9 @@ window.NutriAgent = Object.freeze({
   FSM_STATES,
   ACTIVITY_LEVELS,
   BMI_CATEGORIES,
+  ADULT_BMI_THRESHOLDS,
+  BMI_CALORIE_SCALE,
+  MIN_AGE,
   KMEANS_CLUSTERS,
 
   // Database
@@ -2156,13 +2273,18 @@ window.NutriAgent = Object.freeze({
   // Calculation utilities
   calculateBMI,
   getBMICategory,
+  calculateMifflinBMR,
   calculateCaloricTarget,
   buildCalorieNarrative,
 
-  // Swap engine
+  // Swap engine + relationship index (KG-lite)
   findSwapCandidates,
   cosineSimilarity,
   getNutritionalVector,
+  SWAP_INDEX,
+
+  // Logic
+  detectContradiction,
 
   // Language utilities
   detectGenderFromText,
@@ -2171,9 +2293,16 @@ window.NutriAgent = Object.freeze({
   containsHebrew,
   NON_HEBREW_RESPONSE,
 
-  // Compliance
+  // Compliance + deterministic repair
   validateMealPlanCompliance,
+  isFoodCompliant,
+  repairMealPlanLocally,
 });
+
+// Freeze & expose to global scope for inter-module access (browser)
+if (typeof window !== 'undefined') window.NutriAgent = NUTRIAGENT_EXPORTS;
+// Node.js (tests / build tooling)
+if (typeof module !== 'undefined' && module.exports) module.exports = NUTRIAGENT_EXPORTS;
 
 console.log(
   '%c🌿 NutriAgent FSM Engine Loaded',

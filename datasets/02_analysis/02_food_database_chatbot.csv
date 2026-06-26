@@ -1,0 +1,117 @@
+﻿id,name_he,name_en,cluster,cluster_name_he,cluster_name_en,calories,protein,fat,carbs,fiber,sugar,serving_g,allergens,restrictions,dbscan_label,is_outlier,data_source
+spinach_raw,תרד טרי,Spinach raw,0,נפח/ירקות,Volume/Vegetables,23,2.9,0.4,3.6,2.2,0.4,80,,"vegetarian,vegan,kosher,gluten-free,lactose-free",0,לא / No,USDA FoodData Central + Chatbot curated
+romaine_lettuce,חסה רומנית,Romaine lettuce,0,נפח/ירקות,Volume/Vegetables,17,1.2,0.3,3.3,2.1,1.2,80,,"vegetarian,vegan,kosher,gluten-free,lactose-free",0,לא / No,USDA FoodData Central + Chatbot curated
+cucumber,מלפפון,Cucumber,0,נפח/ירקות,Volume/Vegetables,15,0.7,0.1,3.6,0.5,1.7,100,,"vegetarian,vegan,kosher,gluten-free,lactose-free",0,לא / No,USDA FoodData Central + Chatbot curated
+tomato,עגבנייה,Tomato,0,נפח/ירקות,Volume/Vegetables,18,0.9,0.2,3.9,1.2,2.6,120,,"vegetarian,vegan,kosher,gluten-free,lactose-free",0,לא / No,USDA FoodData Central + Chatbot curated
+apple,תפוח עץ,Apple,0,נפח/ירקות,Volume/Vegetables,52,0.3,0.2,13.8,2.4,10.4,150,,"vegetarian,vegan,kosher,gluten-free,lactose-free",0,לא / No,USDA FoodData Central + Chatbot curated
+banana,בננה,Banana,0,נפח/ירקות,Volume/Vegetables,89,1.1,0.3,22.8,2.6,12.2,120,,"vegetarian,vegan,kosher,gluten-free,lactose-free",0,לא / No,USDA FoodData Central + Chatbot curated
+watermelon,אבטיח,Watermelon,0,נפח/ירקות,Volume/Vegetables,30,0.6,0.2,7.6,0.4,6.2,200,,"vegetarian,vegan,kosher,gluten-free,lactose-free",0,לא / No,USDA FoodData Central + Chatbot curated
+orange,תפוז,Orange,0,נפח/ירקות,Volume/Vegetables,47,0.9,0.1,11.8,2.4,9.4,130,,"vegetarian,vegan,kosher,gluten-free,lactose-free",0,לא / No,USDA FoodData Central + Chatbot curated
+strawberry,תות שדה,Strawberry,0,נפח/ירקות,Volume/Vegetables,32,0.7,0.3,7.7,2.0,4.9,150,,"vegetarian,vegan,kosher,gluten-free,lactose-free",0,לא / No,USDA FoodData Central + Chatbot curated
+blueberry,אוכמניות,Blueberry,0,נפח/ירקות,Volume/Vegetables,57,0.7,0.3,14.5,2.4,10.0,100,,"vegetarian,vegan,kosher,gluten-free,lactose-free",0,לא / No,USDA FoodData Central + Chatbot curated
+carrot,גזר,Carrot,0,נפח/ירקות,Volume/Vegetables,41,0.9,0.2,9.6,2.8,4.7,100,,"vegetarian,vegan,kosher,gluten-free,lactose-free",0,לא / No,USDA FoodData Central + Chatbot curated
+broccoli,ברוקולי,Broccoli,0,נפח/ירקות,Volume/Vegetables,34,2.8,0.4,6.6,2.6,1.7,120,,"vegetarian,vegan,kosher,gluten-free,lactose-free",0,לא / No,USDA FoodData Central + Chatbot curated
+zucchini,קישוא,Zucchini,0,נפח/ירקות,Volume/Vegetables,17,1.2,0.3,3.1,1.0,2.5,150,,"vegetarian,vegan,kosher,gluten-free,lactose-free",0,לא / No,USDA FoodData Central + Chatbot curated
+chicken_broth_clear,מרק עוף צלול,Clear chicken broth,0,נפח/ירקות,Volume/Vegetables,12,1.4,0.4,0.9,0.0,0.3,250,,"kosher,gluten-free,lactose-free",0,לא / No,USDA FoodData Central + Chatbot curated
+grapes,ענבים,Grapes,0,נפח/ירקות,Volume/Vegetables,67,0.6,0.4,17.2,0.9,16.2,120,,"vegetarian,vegan,kosher,gluten-free,lactose-free",0,לא / No,USDA FoodData Central + Chatbot curated
+cherry_tomato,עגבניית שרי,Cherry tomato,0,נפח/ירקות,Volume/Vegetables,18,0.9,0.2,3.9,1.2,2.6,100,,"vegetarian,vegan,kosher,gluten-free,lactose-free",0,לא / No,USDA FoodData Central + Chatbot curated
+cabbage_raw,כרוב טרי,Cabbage raw,0,נפח/ירקות,Volume/Vegetables,25,1.3,0.1,5.8,2.5,3.2,100,,"vegetarian,vegan,kosher,gluten-free,lactose-free",0,לא / No,USDA FoodData Central + Chatbot curated
+cauliflower,כרובית,Cauliflower,0,נפח/ירקות,Volume/Vegetables,25,1.9,0.3,5.0,2.0,1.9,150,,"vegetarian,vegan,kosher,gluten-free,lactose-free",0,לא / No,USDA FoodData Central + Chatbot curated
+red_bell_pepper,גמבה אדומה,Red bell pepper,0,נפח/ירקות,Volume/Vegetables,31,1.0,0.3,6.0,2.1,4.2,130,,"vegetarian,vegan,kosher,gluten-free,lactose-free",0,לא / No,USDA FoodData Central + Chatbot curated
+onion_raw,בצל,Onion raw,0,נפח/ירקות,Volume/Vegetables,40,1.1,0.1,9.3,1.7,4.2,80,,"vegetarian,vegan,kosher,gluten-free,lactose-free",0,לא / No,USDA FoodData Central + Chatbot curated
+beet_cooked,סלק מבושל,Beet cooked,0,נפח/ירקות,Volume/Vegetables,44,1.7,0.2,10.0,2.0,7.6,100,,"vegetarian,vegan,kosher,gluten-free,lactose-free",0,לא / No,USDA FoodData Central + Chatbot curated
+pear,אגס,Pear,0,נפח/ירקות,Volume/Vegetables,57,0.4,0.1,15.2,3.1,9.8,160,,"vegetarian,vegan,kosher,gluten-free,lactose-free",0,לא / No,USDA FoodData Central + Chatbot curated
+kiwi,קיווי,Kiwi fruit,0,נפח/ירקות,Volume/Vegetables,61,1.1,0.5,14.7,3.0,9.0,100,,"vegetarian,vegan,kosher,gluten-free,lactose-free",0,לא / No,USDA FoodData Central + Chatbot curated
+mango,מנגו,Mango,0,נפח/ירקות,Volume/Vegetables,60,0.8,0.4,15.0,1.6,13.7,150,,"vegetarian,vegan,kosher,gluten-free,lactose-free",0,לא / No,USDA FoodData Central + Chatbot curated
+melon,מלון,Cantaloupe melon,0,נפח/ירקות,Volume/Vegetables,34,0.8,0.2,8.2,0.9,7.9,200,,"vegetarian,vegan,kosher,gluten-free,lactose-free",0,לא / No,USDA FoodData Central + Chatbot curated
+celery,סלרי,Celery,0,נפח/ירקות,Volume/Vegetables,14,0.7,0.2,3.0,1.6,1.3,100,,"vegetarian,vegan,kosher,gluten-free,lactose-free",0,לא / No,USDA FoodData Central + Chatbot curated
+plum,שזיף,Plum,0,נפח/ירקות,Volume/Vegetables,46,0.7,0.3,11.4,1.4,9.9,120,,"vegetarian,vegan,kosher,gluten-free,lactose-free",0,לא / No,USDA FoodData Central + Chatbot curated
+kohlrabi,קולרבי,Kohlrabi,0,נפח/ירקות,Volume/Vegetables,27,1.7,0.1,6.2,3.6,2.6,120,,"vegetarian,vegan,kosher,gluten-free,lactose-free",0,לא / No,USDA FoodData Central + Chatbot curated
+parsley_fresh,פטרוזיליה,Parsley fresh,0,נפח/ירקות,Volume/Vegetables,36,3.0,0.8,6.3,3.3,0.9,20,,"vegetarian,vegan,kosher,gluten-free,lactose-free",0,לא / No,USDA FoodData Central + Chatbot curated
+spinach_frozen,תרד קפוא,Spinach frozen,0,נפח/ירקות,Volume/Vegetables,21,2.4,0.3,3.0,2.0,0.4,100,,"vegetarian,vegan,kosher,gluten-free,lactose-free",0,לא / No,USDA FoodData Central + Chatbot curated
+almond_milk_unsweetened,חלב שקדים ללא סוכר,Unsweetened almond milk,0,נפח/ירקות,Volume/Vegetables,17,0.6,1.4,0.6,0.4,0.0,250,tree-nuts,"vegetarian,vegan,kosher,gluten-free,lactose-free",0,לא / No,USDA FoodData Central + Chatbot curated
+persimmon,אפרסמון,Persimmon,0,נפח/ירקות,Volume/Vegetables,70,0.6,0.2,18.6,3.6,12.5,150,,"vegetarian,vegan,kosher,gluten-free,lactose-free",0,לא / No,USDA FoodData Central + Chatbot curated
+fig_fresh,תאנה טרייה,Fresh fig,0,נפח/ירקות,Volume/Vegetables,74,0.8,0.3,19.2,2.9,16.3,50,,"vegetarian,vegan,kosher,gluten-free,lactose-free",0,לא / No,USDA FoodData Central + Chatbot curated
+purple_cabbage,כרוב סגול,Purple cabbage,0,נפח/ירקות,Volume/Vegetables,31,1.4,0.2,7.4,2.1,3.8,100,,"vegetarian,vegan,kosher,gluten-free,lactose-free",0,לא / No,USDA FoodData Central + Chatbot curated
+chicken_breast,חזה עוף,Chicken breast,1,חלבון רזה,Lean Protein,165,31.0,3.6,0.0,0.0,0.0,150,,"kosher,gluten-free,lactose-free",0,לא / No,USDA FoodData Central + Chatbot curated
+tuna_water,טונה במים,Tuna in water,1,חלבון רזה,Lean Protein,116,25.5,1.0,0.0,0.0,0.0,120,fish,"gluten-free,lactose-free",0,לא / No,USDA FoodData Central + Chatbot curated
+cod_fillet,פילה קוד,Cod fillet,1,חלבון רזה,Lean Protein,82,17.8,0.7,0.0,0.0,0.0,150,fish,"gluten-free,lactose-free",0,לא / No,USDA FoodData Central + Chatbot curated
+egg_whites,חלבוני ביצה,Egg whites,1,חלבון רזה,Lean Protein,52,10.9,0.2,0.7,0.0,0.7,120,eggs,"vegetarian,kosher,gluten-free,lactose-free",0,לא / No,USDA FoodData Central + Chatbot curated
+turkey_breast,חזה הודו,Turkey breast,1,חלבון רזה,Lean Protein,135,29.9,1.0,0.0,0.0,0.0,150,,"kosher,gluten-free,lactose-free",0,לא / No,USDA FoodData Central + Chatbot curated
+salmon_fillet,פילה סלמון,Salmon fillet,1,חלבון רזה,Lean Protein,208,20.0,13.0,0.0,0.0,0.0,150,fish,"gluten-free,lactose-free",0,לא / No,USDA FoodData Central + Chatbot curated
+low_fat_cottage,גבינת קוטג׳ 5%,Low fat cottage 5%,1,חלבון רזה,Lean Protein,72,11.0,1.8,3.4,0.0,3.4,150,dairy,"vegetarian,kosher,gluten-free",0,לא / No,USDA FoodData Central + Chatbot curated
+greek_yogurt_0,יוגורט יווני 0%,Greek yogurt 0%,1,חלבון רזה,Lean Protein,59,10.2,0.4,3.6,0.0,3.2,200,dairy,"vegetarian,kosher,gluten-free",0,לא / No,USDA FoodData Central + Chatbot curated
+lentils_cooked,עדשים מבושלות,Lentils cooked,1,חלבון רזה,Lean Protein,116,9.0,0.4,20.1,7.9,1.8,200,,"vegetarian,vegan,kosher,gluten-free,lactose-free",0,לא / No,USDA FoodData Central + Chatbot curated
+chickpeas_cooked,חומוס מבושל,Chickpeas cooked,1,חלבון רזה,Lean Protein,164,8.9,2.6,27.4,7.6,4.8,150,,"vegetarian,vegan,kosher,gluten-free,lactose-free",0,לא / No,USDA FoodData Central + Chatbot curated
+tofu_firm,טופו קשה,Firm tofu,1,חלבון רזה,Lean Protein,144,17.3,8.7,2.8,0.3,0.9,150,soy,"vegetarian,vegan,gluten-free,lactose-free",0,לא / No,USDA FoodData Central + Chatbot curated
+whole_egg,ביצה שלמה,Whole egg,1,חלבון רזה,Lean Protein,155,12.6,10.6,1.1,0.0,1.1,55,eggs,"vegetarian,kosher,gluten-free,lactose-free",0,לא / No,USDA FoodData Central + Chatbot curated
+milk_1pct,חלב 1% שומן,Milk 1% fat,1,חלבון רזה,Lean Protein,46,3.4,1.0,4.9,0.0,4.9,240,dairy,"vegetarian,kosher,gluten-free",0,לא / No,USDA FoodData Central + Chatbot curated
+sardines_water,סרדינים במים,Sardines in water,1,חלבון רזה,Lean Protein,115,24.6,1.4,0.0,0.0,0.0,100,fish,"gluten-free,lactose-free",0,לא / No,USDA FoodData Central + Chatbot curated
+sea_bass_fillet,פילה לברק,Sea bass fillet,1,חלבון רזה,Lean Protein,97,18.4,2.0,0.0,0.0,0.0,150,fish,"gluten-free,lactose-free",0,לא / No,USDA FoodData Central + Chatbot curated
+white_beans_cooked,שעועית לבנה מבושלת,White beans cooked,1,חלבון רזה,Lean Protein,127,8.8,0.3,22.5,6.3,0.3,200,,"vegetarian,vegan,kosher,gluten-free,lactose-free",0,לא / No,USDA FoodData Central + Chatbot curated
+white_cheese_5pct,גבינה לבנה 5%,White soft cheese 5%,1,חלבון רזה,Lean Protein,87,10.6,5.0,1.2,0.0,1.2,150,dairy,"vegetarian,kosher,gluten-free",0,לא / No,USDA FoodData Central + Chatbot curated
+liquid_egg_white,חלבון ביצה נוזלי,Liquid egg whites,1,חלבון רזה,Lean Protein,52,10.9,0.2,0.7,0.0,0.7,150,eggs,"vegetarian,kosher,gluten-free,lactose-free",0,לא / No,USDA FoodData Central + Chatbot curated
+mullet_fillet,פילה מוסר ים,Mullet fish fillet,1,חלבון רזה,Lean Protein,117,19.3,3.8,0.0,0.0,0.0,150,fish,"gluten-free,lactose-free",0,לא / No,USDA FoodData Central + Chatbot curated
+tilapia_fillet,פילה אמנון,Tilapia fillet,1,חלבון רזה,Lean Protein,96,20.1,1.7,0.0,0.0,0.0,150,fish,"gluten-free,lactose-free",0,לא / No,USDA FoodData Central + Chatbot curated
+yellow_cheese_9pct,גבינה צהובה 9%,Yellow cheese 9%,1,חלבון רזה,Lean Protein,160,18.0,9.0,1.5,0.0,1.5,30,dairy,"vegetarian,kosher,gluten-free",0,לא / No,USDA FoodData Central + Chatbot curated
+bulgarian_cheese_5pct,גבינה בולגרית 5%,Bulgarian cheese 5%,1,חלבון רזה,Lean Protein,87,11.5,5.0,0.5,0.0,0.5,60,dairy,"vegetarian,kosher,gluten-free",0,לא / No,USDA FoodData Central + Chatbot curated
+hummus_spread,חומוס ממרח ביתי,Hummus spread,1,חלבון רזה,Lean Protein,177,8.0,9.6,14.3,4.0,0.3,80,sesame,"vegetarian,vegan,kosher,gluten-free,lactose-free",0,לא / No,USDA FoodData Central + Chatbot curated
+shrimp_cooked,שרימפס מבושל,Shrimp cooked,1,חלבון רזה,Lean Protein,99,20.9,1.1,0.9,0.0,0.0,120,shellfish,"gluten-free,lactose-free",0,לא / No,USDA FoodData Central + Chatbot curated
+beef_lean_5pct,בשר בקר טחון 5%,Lean ground beef 5%,1,חלבון רזה,Lean Protein,164,22.0,7.8,0.0,0.0,0.0,130,,"kosher,gluten-free,lactose-free",0,לא / No,USDA FoodData Central + Chatbot curated
+edamame_cooked,אדממה מבושלת,Edamame cooked,1,חלבון רזה,Lean Protein,121,11.9,5.2,8.9,5.2,2.2,150,soy,"vegetarian,vegan,gluten-free,lactose-free",0,לא / No,USDA FoodData Central + Chatbot curated
+baked_chicken_schnitzel,שניצל עוף אפוי,Baked chicken schnitzel,1,חלבון רזה,Lean Protein,162,24.0,4.5,5.0,0.5,0.3,150,"gluten,eggs","kosher,lactose-free",0,לא / No,USDA FoodData Central + Chatbot curated
+tempeh,טמפה,Tempeh,1,חלבון רזה,Lean Protein,192,20.3,11.4,7.6,0.0,0.0,100,soy,"vegetarian,vegan,gluten-free,lactose-free",0,לא / No,USDA FoodData Central + Chatbot curated
+canned_mackerel,מקרל בשימורים,Canned mackerel,1,חלבון רזה,Lean Protein,156,19.4,8.6,0.0,0.0,0.0,100,fish,"gluten-free,lactose-free",0,לא / No,USDA FoodData Central + Chatbot curated
+cottage_cheese_9pct,גבינת קוטג׳ 9%,Cottage cheese 9%,1,חלבון רזה,Lean Protein,115,11.0,4.5,3.4,0.0,3.4,150,dairy,"vegetarian,kosher,gluten-free",0,לא / No,USDA FoodData Central + Chatbot curated
+vegetable_shakshuka,שקשוקה ירקות,Vegetable shakshuka,1,חלבון רזה,Lean Protein,60,3.0,3.5,5.0,1.5,3.0,250,eggs,"vegetarian,kosher,gluten-free,lactose-free",0,לא / No,USDA FoodData Central + Chatbot curated
+olive_oil,שמן זית,Olive oil,2,שומנים בריאים,Essential Fats,884,0.0,100.0,0.0,0.0,0.0,10,,"vegetarian,vegan,kosher,gluten-free,lactose-free",0,לא / No,USDA FoodData Central + Chatbot curated
+avocado,אבוקדו,Avocado,2,שומנים בריאים,Essential Fats,160,2.0,14.7,8.5,6.7,0.7,100,,"vegetarian,vegan,kosher,gluten-free,lactose-free",0,לא / No,USDA FoodData Central + Chatbot curated
+walnuts,אגוזי מלך,Walnuts,2,שומנים בריאים,Essential Fats,654,15.2,65.2,13.7,6.7,2.6,30,tree-nuts,"vegetarian,vegan,kosher,gluten-free,lactose-free",0,לא / No,USDA FoodData Central + Chatbot curated
+almonds,שקדים,Almonds,2,שומנים בריאים,Essential Fats,579,21.2,49.9,21.6,12.5,4.4,30,tree-nuts,"vegetarian,vegan,kosher,gluten-free,lactose-free",0,לא / No,USDA FoodData Central + Chatbot curated
+tahini_raw,טחינה גולמית,Raw tahini,2,שומנים בריאים,Essential Fats,595,17.0,53.8,21.2,9.3,0.5,20,sesame,"vegetarian,vegan,kosher,gluten-free,lactose-free",0,לא / No,USDA FoodData Central + Chatbot curated
+peanut_butter_natural,חמאת בוטנים טבעית,Natural peanut butter,2,שומנים בריאים,Essential Fats,588,25.1,50.4,20.1,6.0,8.4,32,peanuts,"vegetarian,vegan,kosher,gluten-free,lactose-free",0,לא / No,USDA FoodData Central + Chatbot curated
+cashews,קשיו,Cashews,2,שומנים בריאים,Essential Fats,553,18.2,43.9,30.2,3.3,5.9,30,tree-nuts,"vegetarian,vegan,kosher,gluten-free,lactose-free",0,לא / No,USDA FoodData Central + Chatbot curated
+flaxseeds,זרעי פשתן,Flaxseeds,2,שומנים בריאים,Essential Fats,534,18.3,42.2,28.9,27.3,1.6,15,,"vegetarian,vegan,kosher,gluten-free,lactose-free",0,לא / No,USDA FoodData Central + Chatbot curated
+chia_seeds,זרעי צ׳יה,Chia seeds,2,שומנים בריאים,Essential Fats,486,16.5,30.7,42.1,34.4,0.0,20,,"vegetarian,vegan,kosher,gluten-free,lactose-free",0,לא / No,USDA FoodData Central + Chatbot curated
+sunflower_seeds,גרעיני חמנייה,Sunflower seeds,2,שומנים בריאים,Essential Fats,584,20.8,51.5,20.0,8.6,2.6,30,,"vegetarian,vegan,kosher,gluten-free,lactose-free",0,לא / No,USDA FoodData Central + Chatbot curated
+pumpkin_seeds,גרעיני דלעת,Pumpkin seeds,2,שומנים בריאים,Essential Fats,559,30.2,49.1,10.7,6.0,1.4,30,,"vegetarian,vegan,kosher,gluten-free,lactose-free",0,לא / No,USDA FoodData Central + Chatbot curated
+almond_butter,ממרח שקדים טבעי,Natural almond butter,2,שומנים בריאים,Essential Fats,614,20.9,55.5,18.8,10.3,4.4,32,tree-nuts,"vegetarian,vegan,kosher,gluten-free,lactose-free",0,לא / No,USDA FoodData Central + Chatbot curated
+peanuts_raw,בוטנים גולמיים,Raw peanuts,2,שומנים בריאים,Essential Fats,567,25.8,49.2,16.1,8.5,4.7,30,peanuts,"vegetarian,vegan,kosher,gluten-free,lactose-free",0,לא / No,USDA FoodData Central + Chatbot curated
+brazil_nuts,אגוז ברזיל,Brazil nuts,2,שומנים בריאים,Essential Fats,656,14.3,66.4,11.7,7.5,3.3,30,tree-nuts,"vegetarian,vegan,kosher,gluten-free,lactose-free",0,לא / No,USDA FoodData Central + Chatbot curated
+sesame_oil,שמן שומשום,Sesame oil,2,שומנים בריאים,Essential Fats,884,0.0,100.0,0.0,0.0,0.0,7,sesame,"vegetarian,vegan,kosher,gluten-free,lactose-free",0,לא / No,USDA FoodData Central + Chatbot curated
+coconut_shredded,קוקוס מגורד,Shredded coconut,2,שומנים בריאים,Essential Fats,660,6.9,64.5,23.7,16.3,6.9,20,,"vegetarian,vegan,kosher,gluten-free,lactose-free",0,לא / No,USDA FoodData Central + Chatbot curated
+pecan,פקאן,Pecans,2,שומנים בריאים,Essential Fats,691,9.2,72.0,13.9,9.6,3.9,30,tree-nuts,"vegetarian,vegan,kosher,gluten-free,lactose-free",0,לא / No,USDA FoodData Central + Chatbot curated
+dark_chocolate_85,שוקולד מריר 85%,Dark chocolate 85%,2,שומנים בריאים,Essential Fats,598,8.5,42.6,45.9,10.9,24.2,20,dairy,"vegetarian,kosher,gluten-free",0,לא / No,USDA FoodData Central + Chatbot curated
+hemp_seeds,זרעי המפ,Hemp seeds,2,שומנים בריאים,Essential Fats,553,31.6,48.7,8.7,4.0,1.5,30,,"vegetarian,vegan,kosher,gluten-free,lactose-free",0,לא / No,USDA FoodData Central + Chatbot curated
+brown_rice_cooked,אורז מלא מבושל,Brown rice cooked,3,פחמימות מורכבות,Complex Carbs,216,5.0,1.8,44.8,3.5,0.7,150,,"vegetarian,vegan,kosher,gluten-free,lactose-free",0,לא / No,USDA FoodData Central + Chatbot curated
+quinoa_cooked,קינואה מבושלת,Quinoa cooked,3,פחמימות מורכבות,Complex Carbs,120,4.4,1.9,21.3,2.8,0.9,150,,"vegetarian,vegan,kosher,gluten-free,lactose-free",0,לא / No,USDA FoodData Central + Chatbot curated
+oats_rolled,שיבולת שועל,Rolled oats,3,פחמימות מורכבות,Complex Carbs,389,16.9,6.9,66.3,10.6,0.0,50,gluten,"vegetarian,vegan,kosher,lactose-free",0,לא / No,USDA FoodData Central + Chatbot curated
+spelt_bread,לחם כוסמין,Spelt bread,3,פחמימות מורכבות,Complex Carbs,243,9.8,2.2,46.7,5.3,4.1,60,gluten,"vegetarian,vegan,kosher,lactose-free",0,לא / No,USDA FoodData Central + Chatbot curated
+sweet_potato_baked,בטטה אפויה,Sweet potato baked,3,פחמימות מורכבות,Complex Carbs,90,2.0,0.1,20.7,3.3,6.5,200,,"vegetarian,vegan,kosher,gluten-free,lactose-free",0,לא / No,USDA FoodData Central + Chatbot curated
+whole_wheat_pita,פיתה מקמח מלא,Whole wheat pita,3,פחמימות מורכבות,Complex Carbs,265,9.1,1.2,55.0,4.4,1.8,60,gluten,"vegetarian,vegan,kosher,lactose-free",0,לא / No,USDA FoodData Central + Chatbot curated
+buckwheat_cooked,כוסמת מבושלת,Buckwheat cooked,3,פחמימות מורכבות,Complex Carbs,92,3.4,0.6,19.9,2.7,0.0,150,,"vegetarian,vegan,kosher,gluten-free,lactose-free",0,לא / No,USDA FoodData Central + Chatbot curated
+corn_cooked,תירס מבושל,Corn cooked,3,פחמימות מורכבות,Complex Carbs,96,3.4,1.5,21.0,2.4,4.5,150,,"vegetarian,vegan,kosher,gluten-free,lactose-free",0,לא / No,USDA FoodData Central + Chatbot curated
+whole_pasta_cooked,פסטה מחיטה מלאה,Whole wheat pasta cooked,3,פחמימות מורכבות,Complex Carbs,124,5.3,0.5,26.5,3.9,0.6,180,gluten,"vegetarian,vegan,kosher,lactose-free",0,לא / No,USDA FoodData Central + Chatbot curated
+rye_bread,לחם שיפון מלא,Whole grain rye bread,3,פחמימות מורכבות,Complex Carbs,259,8.5,3.3,48.3,5.8,3.3,60,gluten,"vegetarian,vegan,kosher,lactose-free",0,לא / No,USDA FoodData Central + Chatbot curated
+couscous_cooked,קוסקוס מבושל,Couscous cooked,3,פחמימות מורכבות,Complex Carbs,112,3.8,0.2,23.2,1.4,0.1,150,gluten,"vegetarian,vegan,kosher,lactose-free",0,לא / No,USDA FoodData Central + Chatbot curated
+potato_boiled,תפוח אדמה מבושל,Boiled potato,3,פחמימות מורכבות,Complex Carbs,78,1.9,0.1,17.8,2.4,0.8,200,,"vegetarian,vegan,kosher,gluten-free,lactose-free",0,לא / No,USDA FoodData Central + Chatbot curated
+basmati_rice_cooked,אורז בסמטי מבושל,Basmati rice cooked,3,פחמימות מורכבות,Complex Carbs,121,2.7,0.4,25.2,0.4,0.0,150,,"vegetarian,vegan,kosher,gluten-free,lactose-free",0,לא / No,USDA FoodData Central + Chatbot curated
+polenta_cooked,פולנטה מבושלת,Polenta cooked,3,פחמימות מורכבות,Complex Carbs,70,1.6,0.7,15.6,0.7,0.4,200,,"vegetarian,vegan,kosher,gluten-free,lactose-free",0,לא / No,USDA FoodData Central + Chatbot curated
+barley_cooked,שעורה מבושלת,Barley cooked,3,פחמימות מורכבות,Complex Carbs,123,2.3,0.4,28.2,3.8,0.3,150,gluten,"vegetarian,vegan,kosher,lactose-free",0,לא / No,USDA FoodData Central + Chatbot curated
+black_lentils_cooked,עדשים שחורות,Black lentils cooked,3,פחמימות מורכבות,Complex Carbs,101,8.0,0.4,17.0,7.0,1.6,200,,"vegetarian,vegan,kosher,gluten-free,lactose-free",0,לא / No,USDA FoodData Central + Chatbot curated
+fava_beans_cooked,פול מבושל,Fava beans cooked,3,פחמימות מורכבות,Complex Carbs,110,7.6,0.4,19.7,5.4,1.8,200,,"vegetarian,vegan,kosher,gluten-free,lactose-free",0,לא / No,USDA FoodData Central + Chatbot curated
+green_peas_cooked,אפונה ירוקה,Green peas cooked,3,פחמימות מורכבות,Complex Carbs,84,5.4,0.4,15.6,5.5,5.7,150,,"vegetarian,vegan,kosher,gluten-free,lactose-free",0,לא / No,USDA FoodData Central + Chatbot curated
+whole_wheat_bread,לחם מחיטה מלאה,Whole wheat bread,3,פחמימות מורכבות,Complex Carbs,247,12.6,3.4,41.3,7.0,5.2,60,gluten,"vegetarian,vegan,kosher,lactose-free",0,לא / No,USDA FoodData Central + Chatbot curated
+white_rice_cooked,אורז לבן מבושל,White rice cooked,3,פחמימות מורכבות,Complex Carbs,130,2.7,0.3,28.2,0.4,0.0,150,,"vegetarian,vegan,kosher,gluten-free,lactose-free",0,לא / No,USDA FoodData Central + Chatbot curated
+oatmeal_cooked,דייסת שיבולת שועל,Oatmeal cooked,3,פחמימות מורכבות,Complex Carbs,71,2.5,1.4,12.0,1.7,0.0,250,gluten,"vegetarian,vegan,kosher,lactose-free",0,לא / No,USDA FoodData Central + Chatbot curated
+whole_grain_cornflakes,קורנפלקס מחיטה מלאה,Whole grain cornflakes,3,פחמימות מורכבות,Complex Carbs,356,8.5,3.6,72.0,9.0,8.0,40,gluten,"vegetarian,vegan,kosher,lactose-free",0,לא / No,USDA FoodData Central + Chatbot curated
+muesli_natural,מוזלי טבעי,Natural muesli,3,פחמימות מורכבות,Complex Carbs,368,9.4,6.3,69.0,7.0,14.0,50,"gluten,tree-nuts","vegetarian,vegan,kosher,lactose-free",0,לא / No,USDA FoodData Central + Chatbot curated
+dates_dried,תמרים יבשים,Dried dates,3,פחמימות מורכבות,Complex Carbs,282,2.5,0.4,75.0,8.0,63.4,30,,"vegetarian,vegan,kosher,gluten-free,lactose-free",0,לא / No,USDA FoodData Central + Chatbot curated
+tortilla_whole_wheat,טורטייה מחיטה מלאה,Whole wheat tortilla,3,פחמימות מורכבות,Complex Carbs,218,6.0,4.0,39.0,3.0,1.8,40,gluten,"vegetarian,vegan,kosher,lactose-free",0,לא / No,USDA FoodData Central + Chatbot curated
+baked_falafel,פלאפל אפוי,Baked falafel,3,פחמימות מורכבות,Complex Carbs,180,9.0,8.0,18.0,5.0,1.2,100,sesame,"vegetarian,vegan,kosher,gluten-free,lactose-free",0,לא / No,USDA FoodData Central + Chatbot curated
+whey_isolate_90,אבקת חלבון ווי 90%,Whey protein isolate 90%,1,חלבון רזה,Lean Protein,370,90.0,1.0,4.0,0.0,1.5,30,dairy,"kosher,gluten-free",-1,כן / Yes,USDA FoodData Central + Chatbot curated
+palm_oil_refined,שמן דקלים מזוקק,Refined palm oil,2,שומנים בריאים,Essential Fats,884,0.0,100.0,0.0,0.0,0.0,10,,"vegetarian,vegan,gluten-free,lactose-free",-1,כן / Yes,USDA FoodData Central + Chatbot curated
+refined_glucose_syrup,סירופ גלוקוז מזוקק,Refined glucose syrup,3,פחמימות מורכבות,Complex Carbs,316,0.0,0.0,81.3,0.0,81.3,20,,"vegetarian,vegan,gluten-free,lactose-free",-1,כן / Yes,USDA FoodData Central + Chatbot curated
+mass_gainer_powder,אבקת מאס גיינר,Mass gainer powder,3,פחמימות מורכבות,Complex Carbs,390,15.0,5.0,73.0,1.0,22.0,100,"dairy,gluten",,-1,כן / Yes,USDA FoodData Central + Chatbot curated
+industrial_margarine,מרגרינה תעשייתית,Industrial margarine trans fats,2,שומנים בריאים,Essential Fats,719,0.9,79.0,1.0,0.0,0.0,10,dairy,,-1,כן / Yes,USDA FoodData Central + Chatbot curated
+sweetened_condensed_milk,חלב מרוכז ממותק,Sweetened condensed milk,3,פחמימות מורכבות,Complex Carbs,321,7.9,8.7,54.4,0.0,54.4,30,dairy,"vegetarian,kosher,gluten-free",-1,כן / Yes,USDA FoodData Central + Chatbot curated

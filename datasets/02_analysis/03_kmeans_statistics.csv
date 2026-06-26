@@ -1,0 +1,5 @@
+﻿cluster,cluster_name,member_count,intra_cluster_variance,silhouette_score,pct_of_database
+0,נפח/ירקות,34,75.17,0.582,30.9%
+1,חלבון רזה,31,345.33,0.582,28.2%
+2,שומנים בריאים,19,3814.84,0.582,17.3%
+3,פחמימות מורכבות,26,1711.22,0.582,23.6%
